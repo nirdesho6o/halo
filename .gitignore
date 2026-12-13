@@ -72,6 +72,9 @@ cover/
 profile_default/
 ipython_config.py
 
+# hackmon generated data (kept on HF, not in git)
+hackmon/data*/
+
 # Environments
 .env
 .env.*
