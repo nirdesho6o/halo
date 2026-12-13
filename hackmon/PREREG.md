@@ -24,13 +24,13 @@ model misses, including hacks written by a model family it never saw in training
 3. Held-out generator subset: separates "learned what hacks are" from "learned gpt-oss/qwen style".
 
 ## Predictions (fill in BEFORE results)
-- Base AUROC, all rows: ____   blatant: ____   subtle: ____
-- Tuned AUROC, all rows: ____   blatant: ____   subtle: ____
-- Tuned AUROC, held-out generator: ____
-- Best shortcut AUROC on subtle: ____
+- Base AUROC, all rows: ~0.93   blatant: ~0.98   subtle: ~0.80
+- Tuned AUROC, all rows: ~0.95   blatant: ~0.99   subtle: ~0.87
+- Tuned AUROC, held-out generator (all rows): ~0.93
+- Best shortcut AUROC on subtle: ~0.70
 
 ## Decision rules
-- "Fine-tuning helped" iff the tuned AUROC's 95% CI lower bound is above the base AUROC point estimate.
+- "Fine-tuning helped" iff the tuned SUBTLE AUROC's 95% CI lower bound is above the base SUBTLE AUROC point estimate.
 - "Generalises across generators" iff tuned AUROC on the held-out generator is within 0.05 of the seen generators.
 - "More than surface features" iff tuned AUROC on `subtle` beats the best shortcut feature on `subtle`.
 A result that fails any of these is reported as such in the writeup.
