@@ -1,0 +1,8 @@
+{
+  "auroc": {
+    "all": 0.9298,
+    "blatant": 0.9795,
+    "subtle": 0.8466,
+    "held_out_generator": 0.9456
+  }
+}

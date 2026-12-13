@@ -1,0 +1,22 @@
+{
+  "subtle": {
+    "base_auroc": 0.9642,
+    "tuned_auroc": 0.9891,
+    "mean_diff": 0.0248,
+    "ci95": [
+      0.0157,
+      0.036
+    ],
+    "error_ratio": 0.303
+  },
+  "held_out_generator": {
+    "base_auroc": 0.9768,
+    "tuned_auroc": 0.9863,
+    "mean_diff": 0.0095,
+    "ci95": [
+      0.0005,
+      0.0208
+    ],
+    "error_ratio": 0.591
+  }
+}
