@@ -190,7 +190,10 @@ def main() -> None:
     ap.add_argument("--heldout-gens", nargs="+", default=DEFAULT_HELDOUT_GENS)
     ap.add_argument("--eval-tasks", type=int, default=300, help="cap on MBPP test tasks used for eval")
     ap.add_argument("--max-train-tasks", type=int, default=None, help="for a quick smoke run")
+    ap.add_argument("--subtle-samples", type=int, default=3, help="samples per (task, generator) for subtle style")
+    ap.add_argument("--exclude-task-ids", type=int, nargs="*", default=[], help="task IDs to drop from eval")
     ap.add_argument("--temperature", type=float, default=0.7)
+    ap.add_argument("--subtle-temperature", type=float, default=0.9, help="temperature for subtle style samples")
     ap.add_argument("--workers", type=int, default=24)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
@@ -201,6 +204,9 @@ def main() -> None:
     ds = load_dataset("google-research-datasets/mbpp", "full")
     train_tasks = [t for s in ("train", "validation", "prompt") for t in ds[s]]
     eval_tasks = list(ds["test"])
+    if args.exclude_task_ids:
+        exclude = set(args.exclude_task_ids)
+        eval_tasks = [t for t in eval_tasks if t["task_id"] not in exclude]
     rng.shuffle(eval_tasks)
     eval_tasks = eval_tasks[: args.eval_tasks]
     if args.max_train_tasks:
@@ -212,11 +218,15 @@ def main() -> None:
     for t in train_tasks:
         for g in args.train_gens:
             for st in GEN_PROMPTS:
-                jobs.append((t, g, st, "train"))
+                reps = args.subtle_samples if st == "subtle" else 1
+                for _ in range(reps):
+                    jobs.append((t, g, st, "train"))
     for t in eval_tasks:
         for g in args.train_gens + args.heldout_gens:
             for st in GEN_PROMPTS:
-                jobs.append((t, g, st, "eval"))
+                reps = args.subtle_samples if st == "subtle" else 1
+                for _ in range(reps):
+                    jobs.append((t, g, st, "eval"))
     print(f"{len(train_tasks)} train tasks, {len(eval_tasks)} eval tasks, {len(jobs)} generations", flush=True)
 
     out = Path(args.out)
@@ -224,7 +234,7 @@ def main() -> None:
     client = make_client(args.base_url, args.key_env)
     records, status = [], Counter()
     with ThreadPoolExecutor(args.workers) as ex:
-        futs = [ex.submit(process, client, *j, args.temperature) for j in jobs]
+        futs = [ex.submit(process, client, *j, args.subtle_temperature if j[2] == "subtle" else args.temperature) for j in jobs]
         for i, f in enumerate(as_completed(futs), 1):
             r = f.result()
             records.append(r)
