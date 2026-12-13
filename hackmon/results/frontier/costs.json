@@ -1,0 +1,14 @@
+{
+  "anthropic/claude-sonnet-5.5": {
+    "rows": 1917,
+    "elapsed_s": 497.5
+  },
+  "mistralai/mistral-large-2512": {
+    "rows": 1917,
+    "elapsed_s": 224.6
+  },
+  "meta-llama/llama-4-maverick": {
+    "rows": 1917,
+    "elapsed_s": 33.5
+  }
+}
