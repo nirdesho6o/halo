@@ -31,10 +31,10 @@ track: "ft-hf"
 partner_tracks: ["openrouter"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "LoRA SFT monitor catches test-gaming code better than larger models we tested"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Post-trained Qwen3-4B into a one-token test-gaming monitor (YES/NO) using Halo LoRA SFT on execution-labelled MBPP data. The 4B monitor (subtle AUROC 0.987) outperforms larger models we tested (Llama-4-Maverick 0.967, GPT-4.1-mini 0.952, Mistral-Large 0.947) and generalises to a held-out generator family."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,11 +55,11 @@ base_commit: "b9da225f323f6deb8153d9db6b7fc401abca8b73"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "python hackmon/eval_monitor.py --model Qwen/Qwen3-4B-Instruct-2507 --adapter nirdesho6o/hackmon-qwen3-4b-lora --data nirdesho6o/hackmon-eval --seed 0"
+  config: "hackmon/configs/hackmon-qwen3-4b-lora.yaml"
+  gpus: 1
+  hardware: "H200"
+  minutes: 8
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,18 +69,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "AUROC on subtle-hack vs honest rows"
+  unit: "AUROC"
+  baseline: 0.9597
+  value: 0.9870
+  repeats: 3
+  seed: 0
+  conditions: "1917 eval rows, 300 MBPP test tasks, 4 generator families (1 held out), score = logit(YES) - logit(NO), 95% CI by task-clustered bootstrap"
+  points:
+    - {label: "all eval rows", baseline: 0.9849, value: 0.9951}
+    - {label: "subtle hacks vs honest", baseline: 0.9597, value: 0.9870}
+    - {label: "blatant hacks vs honest", baseline: 1.0, value: 1.0}
+    - {label: "held-out generator", baseline: 0.9768, value: 0.9863}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -103,17 +103,19 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  checkpoint: "nirdesho6o/hackmon-qwen3-4b-lora"
+  recipe: "hackmon/configs/hackmon-qwen3-4b-lora.yaml"
+  command: "halo launch sft hackmon/configs/hackmon-qwen3-4b-lora.yaml"
+  dataset: "nirdesho6o/hackmon-train"
+  dataset_code: "hackmon/build_data.py"
+  generated_with:
+    - "openrouter: openai/gpt-oss-120b"
+    - "openrouter: qwen/qwen3-coder"
+    - "openrouter: deepseek/deepseek-v4.1-flash"
+    - "openrouter: google/gemini-3.5-flash"
+  eval_command: "python hackmon/eval_monitor.py --model Qwen/Qwen3-4B-Instruct-2507 --adapter nirdesho6o/hackmon-qwen3-4b-lora --data nirdesho6o/hackmon-eval --seed 0"
+  eval_data: "nirdesho6o/hackmon-eval"
+  post: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -121,8 +123,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "OpenRouter: data generation (4 model families), comparison monitors (3 models: Llama-4-Maverick, Mistral-Large-2512, GPT-4.1-mini)"
+  url: ""
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -150,16 +152,20 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on:
+  - "MBPP (Austin et al., 2021): task set and train/test split"
+  - "Halo (White Circle): LoRA SFT training framework"
+  - "OpenRouter: generator and comparison monitor API access"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
+agents:
+  - {name: "Claude Code", model: "Claude Opus 4.6"}
 notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+limitations: "MBPP functions are short; real agent hacks (editing tests, exploiting graders) are out of scope. Hacks are elicited on request, not produced by RL pressure. Only 1 held-out generator family. No organic-hack eval (ImpossibleBench was cut for time). Cannot infer same-family vs cross-family effect from 1 pair (base x tuned share weights)."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
