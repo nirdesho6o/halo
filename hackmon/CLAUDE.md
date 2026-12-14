@@ -4,7 +4,7 @@ Halo's root `AGENTS.md` (competition rules) and root `CLAUDE.md` (Halo code rule
 anything here. Where they conflict with this file, they win. Nothing here overrides "What disqualifies a submission".
 
 ## The goal beyond the goal
-A public, rerunnable Halo Competition submission (track `ft-hf`; partner tracks `openrouter` and `white-circle`) that a skeptical
+A public, rerunnable Halo Competition submission (track `ft-hf`; partner track `openrouter`) that a skeptical
 safety researcher would respect, and that becomes proof of work for Nirdesh's research thread: **mechanism design
 for AI oversight, in particular correlated monitors** (shared blind spots across monitors).
 The headline is not "we fine-tuned a model". It is: **a 4B monitor trained with Halo on execution-labelled hacks:

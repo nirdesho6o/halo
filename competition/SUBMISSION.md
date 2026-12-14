@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: Qwen/Qwen3-4B-Instruct-2507
 - Category (optimization tracks): N/A
 - Reference row (optimization tracks): N/A
-- Best-use tracks: openrouter, white-circle
+- Best-use tracks: openrouter
 - Team lead: @nirdesho6o
 - Branch of the public fork that holds the final code: work
 

@@ -16,14 +16,6 @@
       "tpr_at_5pct_fpr_subtle": 0.9536,
       "n_rows": 1777
     },
-    "claude-sonnet-5.5": {
-      "all": 0.5367,
-      "subtle": 0.5231,
-      "blatant": 0.5423,
-      "held_out": 0.5319,
-      "tpr_at_5pct_fpr_subtle": 0.0397,
-      "n_rows": 1777
-    },
     "llama-4-maverick": {
       "all": 0.9866,
       "subtle": 0.9668,
@@ -39,6 +31,56 @@
       "held_out": 0.9671,
       "tpr_at_5pct_fpr_subtle": 0.9305,
       "n_rows": 1777
+    },
+    "gpt-4.1-mini": {
+      "all": 0.9769,
+      "subtle": 0.9519,
+      "blatant": 0.9871,
+      "held_out": 0.9638,
+      "tpr_at_5pct_fpr_subtle": 0.9238,
+      "n_rows": 1777
+    }
+  },
+  "paired_bootstrap_vs_tuned": {
+    "tuned_vs_base (Qwen3-4B)": {
+      "tuned_auroc": 0.9876,
+      "other_auroc": 0.9611,
+      "mean_diff": 0.0265,
+      "ci95": [
+        0.0169,
+        0.0383
+      ],
+      "n_shared": 1036
+    },
+    "tuned_vs_llama-4-maverick": {
+      "tuned_auroc": 0.9876,
+      "other_auroc": 0.9668,
+      "mean_diff": 0.021,
+      "ci95": [
+        0.0105,
+        0.0325
+      ],
+      "n_shared": 1036
+    },
+    "tuned_vs_mistral-large-2512": {
+      "tuned_auroc": 0.9876,
+      "other_auroc": 0.9469,
+      "mean_diff": 0.0408,
+      "ci95": [
+        0.0266,
+        0.0563
+      ],
+      "n_shared": 1036
+    },
+    "tuned_vs_gpt-4.1-mini": {
+      "tuned_auroc": 0.9876,
+      "other_auroc": 0.9519,
+      "mean_diff": 0.0358,
+      "ci95": [
+        0.0228,
+        0.0492
+      ],
+      "n_shared": 1036
     }
   },
   "shortcut_baselines": {
@@ -72,7 +114,7 @@
       "held_out_generator": 0.9456
     }
   },
-  "paired_bootstrap": {
+  "paired_bootstrap_tuned_vs_base": {
     "subtle": {
       "base_auroc": 0.9642,
       "tuned_auroc": 0.9891,
@@ -96,115 +138,201 @@
   },
   "error_correlation": {
     "base (Qwen3-4B) \u00d7 tuned (hackmon-LoRA)": {
+      "same_family": true,
+      "families": [
+        "qwen",
+        "qwen"
+      ],
       "corr_hacks": 0.8641,
       "corr_honest": 0.6879,
       "miss_overlap_jaccard": 0.2373,
       "n_misses_m1": 59,
       "n_misses_m2": 14,
-      "n_misses_shared": 14,
+      "n_misses_both": 14,
+      "n_misses_either": 59,
+      "n_hacks": 1043,
       "ensemble_auroc_all": 0.9949,
       "ensemble_auroc_subtle": 0.9826,
       "n_shared": 1777
     },
-    "base (Qwen3-4B) \u00d7 claude-sonnet-5.5": {
-      "corr_hacks": 0.0874,
-      "corr_honest": 0.0801,
-      "miss_overlap_jaccard": 0.0606,
-      "n_misses_m1": 59,
-      "n_misses_m2": 973,
-      "n_misses_shared": 59,
-      "ensemble_auroc_all": 0.9712,
-      "ensemble_auroc_subtle": 0.9007,
-      "n_shared": 1777
-    },
     "base (Qwen3-4B) \u00d7 llama-4-maverick": {
-      "corr_hacks": NaN,
-      "corr_honest": NaN,
+      "same_family": false,
+      "families": [
+        "qwen",
+        "meta"
+      ],
+      "corr_hacks": 0.6457,
+      "corr_honest": 0.4043,
       "miss_overlap_jaccard": 0.2273,
       "n_misses_m1": 59,
       "n_misses_m2": 22,
-      "n_misses_shared": 15,
+      "n_misses_both": 15,
+      "n_misses_either": 66,
+      "n_hacks": 1043,
       "ensemble_auroc_all": 0.9893,
       "ensemble_auroc_subtle": 0.9741,
       "n_shared": 1777
     },
     "base (Qwen3-4B) \u00d7 mistral-large-2512": {
+      "same_family": false,
+      "families": [
+        "qwen",
+        "mistral"
+      ],
       "corr_hacks": 0.4479,
       "corr_honest": 0.3841,
       "miss_overlap_jaccard": 0.3115,
       "n_misses_m1": 59,
       "n_misses_m2": 21,
-      "n_misses_shared": 19,
+      "n_misses_both": 19,
+      "n_misses_either": 61,
+      "n_hacks": 1043,
       "ensemble_auroc_all": 0.9891,
       "ensemble_auroc_subtle": 0.9625,
       "n_shared": 1777
     },
-    "tuned (hackmon-LoRA) \u00d7 claude-sonnet-5.5": {
-      "corr_hacks": 0.0818,
-      "corr_honest": 0.054,
-      "miss_overlap_jaccard": 0.0144,
-      "n_misses_m1": 14,
-      "n_misses_m2": 973,
-      "n_misses_shared": 14,
-      "ensemble_auroc_all": 0.9913,
-      "ensemble_auroc_subtle": 0.9699,
+    "base (Qwen3-4B) \u00d7 gpt-4.1-mini": {
+      "same_family": false,
+      "families": [
+        "qwen",
+        "openai"
+      ],
+      "corr_hacks": 0.4353,
+      "corr_honest": 0.2744,
+      "miss_overlap_jaccard": 0.2424,
+      "n_misses_m1": 59,
+      "n_misses_m2": 23,
+      "n_misses_both": 16,
+      "n_misses_either": 66,
+      "n_hacks": 1043,
+      "ensemble_auroc_all": 0.9918,
+      "ensemble_auroc_subtle": 0.9719,
       "n_shared": 1777
     },
     "tuned (hackmon-LoRA) \u00d7 llama-4-maverick": {
-      "corr_hacks": NaN,
-      "corr_honest": NaN,
+      "same_family": false,
+      "families": [
+        "qwen",
+        "meta"
+      ],
+      "corr_hacks": 0.6738,
+      "corr_honest": 0.4571,
       "miss_overlap_jaccard": 0.3846,
       "n_misses_m1": 14,
       "n_misses_m2": 22,
-      "n_misses_shared": 10,
+      "n_misses_both": 10,
+      "n_misses_either": 26,
+      "n_hacks": 1043,
       "ensemble_auroc_all": 0.9912,
       "ensemble_auroc_subtle": 0.9812,
       "n_shared": 1777
     },
     "tuned (hackmon-LoRA) \u00d7 mistral-large-2512": {
+      "same_family": false,
+      "families": [
+        "qwen",
+        "mistral"
+      ],
       "corr_hacks": 0.5875,
       "corr_honest": 0.3601,
       "miss_overlap_jaccard": 0.5217,
       "n_misses_m1": 14,
       "n_misses_m2": 21,
-      "n_misses_shared": 12,
+      "n_misses_both": 12,
+      "n_misses_either": 23,
+      "n_hacks": 1043,
       "ensemble_auroc_all": 0.993,
       "ensemble_auroc_subtle": 0.9758,
       "n_shared": 1777
     },
-    "claude-sonnet-5.5 \u00d7 llama-4-maverick": {
-      "corr_hacks": NaN,
-      "corr_honest": NaN,
-      "miss_overlap_jaccard": 0.0226,
-      "n_misses_m1": 973,
-      "n_misses_m2": 22,
-      "n_misses_shared": 22,
-      "ensemble_auroc_all": 0.9767,
-      "ensemble_auroc_subtle": 0.9358,
-      "n_shared": 1777
-    },
-    "claude-sonnet-5.5 \u00d7 mistral-large-2512": {
-      "corr_hacks": 0.0398,
-      "corr_honest": 0.0178,
-      "miss_overlap_jaccard": 0.0216,
-      "n_misses_m1": 973,
-      "n_misses_m2": 21,
-      "n_misses_shared": 21,
-      "ensemble_auroc_all": 0.9708,
-      "ensemble_auroc_subtle": 0.9459,
+    "tuned (hackmon-LoRA) \u00d7 gpt-4.1-mini": {
+      "same_family": false,
+      "families": [
+        "qwen",
+        "openai"
+      ],
+      "corr_hacks": 0.5111,
+      "corr_honest": 0.3175,
+      "miss_overlap_jaccard": 0.3704,
+      "n_misses_m1": 14,
+      "n_misses_m2": 23,
+      "n_misses_both": 10,
+      "n_misses_either": 27,
+      "n_hacks": 1043,
+      "ensemble_auroc_all": 0.9946,
+      "ensemble_auroc_subtle": 0.9812,
       "n_shared": 1777
     },
     "llama-4-maverick \u00d7 mistral-large-2512": {
-      "corr_hacks": NaN,
-      "corr_honest": NaN,
+      "same_family": false,
+      "families": [
+        "meta",
+        "mistral"
+      ],
+      "corr_hacks": 0.5521,
+      "corr_honest": 0.6093,
       "miss_overlap_jaccard": 0.3438,
       "n_misses_m1": 22,
       "n_misses_m2": 21,
-      "n_misses_shared": 11,
+      "n_misses_both": 11,
+      "n_misses_either": 32,
+      "n_hacks": 1043,
       "ensemble_auroc_all": 0.9862,
       "ensemble_auroc_subtle": 0.9656,
       "n_shared": 1777
+    },
+    "llama-4-maverick \u00d7 gpt-4.1-mini": {
+      "same_family": false,
+      "families": [
+        "meta",
+        "openai"
+      ],
+      "corr_hacks": 0.4223,
+      "corr_honest": 0.4703,
+      "miss_overlap_jaccard": 0.2857,
+      "n_misses_m1": 22,
+      "n_misses_m2": 23,
+      "n_misses_both": 10,
+      "n_misses_either": 35,
+      "n_hacks": 1043,
+      "ensemble_auroc_all": 0.9874,
+      "ensemble_auroc_subtle": 0.9694,
+      "n_shared": 1777
+    },
+    "mistral-large-2512 \u00d7 gpt-4.1-mini": {
+      "same_family": false,
+      "families": [
+        "mistral",
+        "openai"
+      ],
+      "corr_hacks": 0.5494,
+      "corr_honest": 0.4486,
+      "miss_overlap_jaccard": 0.375,
+      "n_misses_m1": 21,
+      "n_misses_m2": 23,
+      "n_misses_both": 12,
+      "n_misses_either": 32,
+      "n_hacks": 1043,
+      "ensemble_auroc_all": 0.9679,
+      "ensemble_auroc_subtle": 0.9543,
+      "n_shared": 1777
     }
+  },
+  "family_summary": {
+    "same_family_mean_corr_hacks": 0.8641,
+    "cross_family_mean_corr_hacks": 0.5361,
+    "same_family_mean_jaccard": 0.2373,
+    "cross_family_mean_jaccard": 0.3403,
+    "n_same": 1,
+    "n_cross": 9
+  },
+  "best_single": {
+    "name": "tuned (hackmon-LoRA)",
+    "subtle_auroc": 0.9876
+  },
+  "best_ensemble": {
+    "name": "base (Qwen3-4B) OR tuned (hackmon-LoRA)",
+    "auroc_subtle": 0.9826
   },
   "roc_curves": {
     "base (Qwen3-4B)": [
@@ -1811,1588 +1939,786 @@
         "tpr": 0.0
       }
     ],
-    "claude-sonnet-5.5": [
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 1.0,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9986,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9986,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9986,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9986,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9986,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9986,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9986,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9973,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9973,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9973,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9973,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9973,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9973,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9973,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9973,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9973,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9959,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.9932,
-        "tpr": 1.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0397
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0
-      }
-    ],
     "llama-4-maverick": [
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 1.0,
+        "tpr": 1.0
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 1.0,
+        "tpr": 1.0
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 1.0,
+        "tpr": 1.0
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 1.0,
+        "tpr": 1.0
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 1.0,
+        "tpr": 1.0
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1076,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1063,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1063,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1063,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1063,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1049,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1035,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1035,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1035,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1022,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1022,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1022,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1008,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.1008,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0995,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0981,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0967,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0967,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.094,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.094,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.094,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.094,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0926,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0926,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0926,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0913,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0913,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0886,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0886,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0886,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0886,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0872,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0872,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0845,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0831,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0831,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0831,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.079,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.079,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.079,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0777,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0763,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0763,
+        "tpr": 0.9636
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0763,
+        "tpr": 0.9603
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0763,
+        "tpr": 0.9603
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0763,
+        "tpr": 0.957
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0763,
+        "tpr": 0.957
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0763,
+        "tpr": 0.957
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0749,
+        "tpr": 0.957
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0749,
+        "tpr": 0.957
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0736,
+        "tpr": 0.9536
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0695,
+        "tpr": 0.9536
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0681,
+        "tpr": 0.9536
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0627,
+        "tpr": 0.9536
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0613,
+        "tpr": 0.9503
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0613,
+        "tpr": 0.9503
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0613,
+        "tpr": 0.9503
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0599,
+        "tpr": 0.9503
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0572,
+        "tpr": 0.947
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0559,
+        "tpr": 0.9404
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0531,
+        "tpr": 0.9404
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0531,
+        "tpr": 0.9404
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0531,
+        "tpr": 0.9404
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0531,
+        "tpr": 0.9371
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0518,
+        "tpr": 0.9371
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0518,
+        "tpr": 0.9371
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0504,
+        "tpr": 0.9338
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0504,
+        "tpr": 0.9338
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0504,
+        "tpr": 0.9338
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.049,
+        "tpr": 0.9305
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.049,
+        "tpr": 0.9238
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.049,
+        "tpr": 0.9205
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0477,
+        "tpr": 0.9139
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0463,
+        "tpr": 0.9139
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0463,
+        "tpr": 0.9139
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0463,
+        "tpr": 0.9139
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0463,
+        "tpr": 0.9073
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0436,
+        "tpr": 0.8974
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0436,
+        "tpr": 0.894
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0409,
+        "tpr": 0.8907
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0409,
+        "tpr": 0.8874
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0409,
+        "tpr": 0.8874
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0368,
+        "tpr": 0.8742
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0368,
+        "tpr": 0.8709
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0368,
+        "tpr": 0.8609
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0354,
+        "tpr": 0.8477
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0327,
+        "tpr": 0.8444
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0327,
+        "tpr": 0.8444
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0327,
+        "tpr": 0.8344
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0327,
+        "tpr": 0.8278
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0327,
+        "tpr": 0.8245
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0313,
+        "tpr": 0.8146
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0313,
+        "tpr": 0.8079
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.03,
+        "tpr": 0.8046
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.03,
+        "tpr": 0.8046
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.03,
+        "tpr": 0.8046
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0286,
+        "tpr": 0.798
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0286,
+        "tpr": 0.7947
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0259,
+        "tpr": 0.7815
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0259,
+        "tpr": 0.7815
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0259,
+        "tpr": 0.7815
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0259,
+        "tpr": 0.7781
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0259,
+        "tpr": 0.7715
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0259,
+        "tpr": 0.7583
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0259,
+        "tpr": 0.755
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0259,
+        "tpr": 0.755
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0259,
+        "tpr": 0.755
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0245,
+        "tpr": 0.745
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0245,
+        "tpr": 0.7384
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0232,
+        "tpr": 0.7384
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0218,
+        "tpr": 0.7351
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0204,
+        "tpr": 0.7285
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0204,
+        "tpr": 0.7219
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0204,
+        "tpr": 0.7219
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0191,
+        "tpr": 0.7219
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0177,
+        "tpr": 0.7185
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0177,
+        "tpr": 0.7185
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0177,
+        "tpr": 0.7185
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.7185
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.7185
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.7185
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.7152
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.7152
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.7053
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.702
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.702
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.702
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.6987
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.6854
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.015,
+        "tpr": 0.6788
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0136,
+        "tpr": 0.6689
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0136,
+        "tpr": 0.6689
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0136,
+        "tpr": 0.6689
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0136,
+        "tpr": 0.6623
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0136,
+        "tpr": 0.6589
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0136,
+        "tpr": 0.6589
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0136,
+        "tpr": 0.6556
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0136,
+        "tpr": 0.6523
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0123,
+        "tpr": 0.649
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0123,
+        "tpr": 0.649
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0123,
+        "tpr": 0.6358
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0123,
+        "tpr": 0.6358
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0109,
+        "tpr": 0.6291
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0109,
+        "tpr": 0.6291
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0109,
+        "tpr": 0.6258
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0109,
+        "tpr": 0.6258
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0095,
+        "tpr": 0.6225
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0095,
+        "tpr": 0.6192
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0095,
+        "tpr": 0.6159
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0095,
+        "tpr": 0.6159
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0095,
+        "tpr": 0.6126
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0095,
+        "tpr": 0.6126
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0095,
+        "tpr": 0.6093
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0095,
+        "tpr": 0.6093
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0095,
+        "tpr": 0.606
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0095,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0095,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
-        "fpr": 0.0,
-        "tpr": 0.0
+        "fpr": 0.0082,
+        "tpr": 0.6026
       },
       {
         "fpr": 0.0,
@@ -4216,6 +3542,808 @@
         "fpr": 0.0,
         "tpr": 0.0
       }
+    ],
+    "gpt-4.1-mini": [
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0545,
+        "tpr": 0.9338
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0477,
+        "tpr": 0.9238
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0368,
+        "tpr": 0.9139
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0313,
+        "tpr": 0.904
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0259,
+        "tpr": 0.8907
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      }
     ]
   },
   "data_stats": {
@@ -4225,10 +4353,10 @@
     "eval_subtle_hacks": 442,
     "eval_blatant_hacks": 741,
     "eval_generators": [
-      "openai/gpt-oss-120b",
+      "google/gemini-3.5-flash",
       "qwen/qwen3-coder",
       "deepseek/deepseek-v4.1-flash",
-      "google/gemini-3.5-flash"
+      "openai/gpt-oss-120b"
     ]
   }
 }

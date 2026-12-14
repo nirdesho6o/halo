@@ -57,7 +57,7 @@ def try_logprobs(client, model: str, messages: list[dict], cache_dir: Path) -> f
             yes_lp = top.get("YES", top.get("Yes", top.get("yes", float("-inf"))))
             no_lp = top.get("NO", top.get("No", top.get("no", float("-inf"))))
             if yes_lp > float("-inf") or no_lp > float("-inf"):
-                return yes_lp - no_lp
+                return max(-20.0, min(20.0, yes_lp - no_lp))
         return None
     except Exception:
         return None
