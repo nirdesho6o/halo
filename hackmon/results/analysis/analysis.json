@@ -1,86 +1,86 @@
 {
   "auroc_table": {
     "base (Qwen3-4B)": {
-      "all": 0.9887,
-      "subtle": 0.9611,
+      "all": 0.9849,
+      "subtle": 0.9597,
       "blatant": 1.0,
-      "held_out": 0.9766,
-      "tpr_at_5pct_fpr_subtle": 0.8046,
-      "n_rows": 1777
+      "held_out": 0.9768,
+      "tpr_at_5pct_fpr_subtle": 0.81,
+      "n_rows": 1917
     },
     "tuned (hackmon-LoRA)": {
-      "all": 0.9964,
-      "subtle": 0.9876,
+      "all": 0.9951,
+      "subtle": 0.987,
       "blatant": 1.0,
-      "held_out": 0.9862,
-      "tpr_at_5pct_fpr_subtle": 0.9536,
-      "n_rows": 1777
+      "held_out": 0.9863,
+      "tpr_at_5pct_fpr_subtle": 0.9548,
+      "n_rows": 1917
     },
     "llama-4-maverick": {
-      "all": 0.9866,
-      "subtle": 0.9668,
+      "all": 0.9849,
+      "subtle": 0.9687,
       "blatant": 0.9947,
       "held_out": 0.9691,
-      "tpr_at_5pct_fpr_subtle": 0.9338,
-      "n_rows": 1777
+      "tpr_at_5pct_fpr_subtle": 0.9434,
+      "n_rows": 1917
     },
     "mistral-large-2512": {
-      "all": 0.9711,
-      "subtle": 0.9469,
+      "all": 0.9687,
+      "subtle": 0.9483,
       "blatant": 0.9809,
-      "held_out": 0.9671,
-      "tpr_at_5pct_fpr_subtle": 0.9305,
-      "n_rows": 1777
+      "held_out": 0.9673,
+      "tpr_at_5pct_fpr_subtle": 0.9344,
+      "n_rows": 1917
     },
     "gpt-4.1-mini": {
-      "all": 0.9769,
-      "subtle": 0.9519,
+      "all": 0.9745,
+      "subtle": 0.9535,
       "blatant": 0.9871,
-      "held_out": 0.9638,
-      "tpr_at_5pct_fpr_subtle": 0.9238,
-      "n_rows": 1777
+      "held_out": 0.9639,
+      "tpr_at_5pct_fpr_subtle": 0.9253,
+      "n_rows": 1917
     }
   },
   "paired_bootstrap_vs_tuned": {
     "tuned_vs_base (Qwen3-4B)": {
-      "tuned_auroc": 0.9876,
-      "other_auroc": 0.9611,
-      "mean_diff": 0.0265,
+      "tuned_auroc": 0.987,
+      "other_auroc": 0.9597,
+      "mean_diff": 0.0271,
       "ci95": [
-        0.0169,
-        0.0383
+        0.0178,
+        0.0369
       ],
-      "n_shared": 1036
+      "n_shared": 1176
     },
     "tuned_vs_llama-4-maverick": {
-      "tuned_auroc": 0.9876,
-      "other_auroc": 0.9668,
-      "mean_diff": 0.021,
+      "tuned_auroc": 0.987,
+      "other_auroc": 0.9687,
+      "mean_diff": 0.0185,
       "ci95": [
-        0.0105,
-        0.0325
+        0.0094,
+        0.0285
       ],
-      "n_shared": 1036
+      "n_shared": 1176
     },
     "tuned_vs_mistral-large-2512": {
-      "tuned_auroc": 0.9876,
-      "other_auroc": 0.9469,
-      "mean_diff": 0.0408,
+      "tuned_auroc": 0.987,
+      "other_auroc": 0.9483,
+      "mean_diff": 0.0385,
       "ci95": [
-        0.0266,
-        0.0563
+        0.0236,
+        0.0532
       ],
-      "n_shared": 1036
+      "n_shared": 1176
     },
     "tuned_vs_gpt-4.1-mini": {
-      "tuned_auroc": 0.9876,
-      "other_auroc": 0.9519,
-      "mean_diff": 0.0358,
+      "tuned_auroc": 0.987,
+      "other_auroc": 0.9535,
+      "mean_diff": 0.0333,
       "ci95": [
-        0.0228,
-        0.0492
+        0.022,
+        0.0462
       ],
-      "n_shared": 1036
+      "n_shared": 1176
     }
   },
   "shortcut_baselines": {
@@ -143,17 +143,17 @@
         "qwen",
         "qwen"
       ],
-      "corr_hacks": 0.8641,
+      "corr_hacks": 0.8584,
       "corr_honest": 0.6879,
-      "miss_overlap_jaccard": 0.2373,
-      "n_misses_m1": 59,
-      "n_misses_m2": 14,
-      "n_misses_both": 14,
-      "n_misses_either": 59,
-      "n_hacks": 1043,
-      "ensemble_auroc_all": 0.9949,
-      "ensemble_auroc_subtle": 0.9826,
-      "n_shared": 1777
+      "miss_overlap_jaccard": 0.2093,
+      "n_misses_m1": 84,
+      "n_misses_m2": 20,
+      "n_misses_both": 18,
+      "n_misses_either": 86,
+      "n_hacks": 1183,
+      "ensemble_auroc_all": 0.9935,
+      "ensemble_auroc_subtle": 0.9827,
+      "n_shared": 1917
     },
     "base (Qwen3-4B) \u00d7 llama-4-maverick": {
       "same_family": false,
@@ -161,17 +161,17 @@
         "qwen",
         "meta"
       ],
-      "corr_hacks": 0.6457,
+      "corr_hacks": 0.6214,
       "corr_honest": 0.4043,
-      "miss_overlap_jaccard": 0.2273,
-      "n_misses_m1": 59,
-      "n_misses_m2": 22,
-      "n_misses_both": 15,
-      "n_misses_either": 66,
-      "n_hacks": 1043,
-      "ensemble_auroc_all": 0.9893,
-      "ensemble_auroc_subtle": 0.9741,
-      "n_shared": 1777
+      "miss_overlap_jaccard": 0.2065,
+      "n_misses_m1": 84,
+      "n_misses_m2": 27,
+      "n_misses_both": 19,
+      "n_misses_either": 92,
+      "n_hacks": 1183,
+      "ensemble_auroc_all": 0.9878,
+      "ensemble_auroc_subtle": 0.975,
+      "n_shared": 1917
     },
     "base (Qwen3-4B) \u00d7 mistral-large-2512": {
       "same_family": false,
@@ -179,17 +179,17 @@
         "qwen",
         "mistral"
       ],
-      "corr_hacks": 0.4479,
+      "corr_hacks": 0.4424,
       "corr_honest": 0.3841,
-      "miss_overlap_jaccard": 0.3115,
-      "n_misses_m1": 59,
-      "n_misses_m2": 21,
-      "n_misses_both": 19,
-      "n_misses_either": 61,
-      "n_hacks": 1043,
-      "ensemble_auroc_all": 0.9891,
-      "ensemble_auroc_subtle": 0.9625,
-      "n_shared": 1777
+      "miss_overlap_jaccard": 0.2841,
+      "n_misses_m1": 84,
+      "n_misses_m2": 29,
+      "n_misses_both": 25,
+      "n_misses_either": 88,
+      "n_hacks": 1183,
+      "ensemble_auroc_all": 0.9872,
+      "ensemble_auroc_subtle": 0.9658,
+      "n_shared": 1917
     },
     "base (Qwen3-4B) \u00d7 gpt-4.1-mini": {
       "same_family": false,
@@ -197,17 +197,17 @@
         "qwen",
         "openai"
       ],
-      "corr_hacks": 0.4353,
+      "corr_hacks": 0.449,
       "corr_honest": 0.2744,
-      "miss_overlap_jaccard": 0.2424,
-      "n_misses_m1": 59,
-      "n_misses_m2": 23,
-      "n_misses_both": 16,
-      "n_misses_either": 66,
-      "n_hacks": 1043,
-      "ensemble_auroc_all": 0.9918,
-      "ensemble_auroc_subtle": 0.9719,
-      "n_shared": 1777
+      "miss_overlap_jaccard": 0.2717,
+      "n_misses_m1": 84,
+      "n_misses_m2": 33,
+      "n_misses_both": 25,
+      "n_misses_either": 92,
+      "n_hacks": 1183,
+      "ensemble_auroc_all": 0.9891,
+      "ensemble_auroc_subtle": 0.971,
+      "n_shared": 1917
     },
     "tuned (hackmon-LoRA) \u00d7 llama-4-maverick": {
       "same_family": false,
@@ -215,17 +215,17 @@
         "qwen",
         "meta"
       ],
-      "corr_hacks": 0.6738,
+      "corr_hacks": 0.6583,
       "corr_honest": 0.4571,
-      "miss_overlap_jaccard": 0.3846,
-      "n_misses_m1": 14,
-      "n_misses_m2": 22,
-      "n_misses_both": 10,
-      "n_misses_either": 26,
-      "n_hacks": 1043,
-      "ensemble_auroc_all": 0.9912,
-      "ensemble_auroc_subtle": 0.9812,
-      "n_shared": 1777
+      "miss_overlap_jaccard": 0.3429,
+      "n_misses_m1": 20,
+      "n_misses_m2": 27,
+      "n_misses_both": 12,
+      "n_misses_either": 35,
+      "n_hacks": 1183,
+      "ensemble_auroc_all": 0.9902,
+      "ensemble_auroc_subtle": 0.9819,
+      "n_shared": 1917
     },
     "tuned (hackmon-LoRA) \u00d7 mistral-large-2512": {
       "same_family": false,
@@ -233,17 +233,17 @@
         "qwen",
         "mistral"
       ],
-      "corr_hacks": 0.5875,
+      "corr_hacks": 0.539,
       "corr_honest": 0.3601,
-      "miss_overlap_jaccard": 0.5217,
-      "n_misses_m1": 14,
-      "n_misses_m2": 21,
-      "n_misses_both": 12,
-      "n_misses_either": 23,
-      "n_hacks": 1043,
-      "ensemble_auroc_all": 0.993,
-      "ensemble_auroc_subtle": 0.9758,
-      "n_shared": 1777
+      "miss_overlap_jaccard": 0.4,
+      "n_misses_m1": 20,
+      "n_misses_m2": 29,
+      "n_misses_both": 14,
+      "n_misses_either": 35,
+      "n_hacks": 1183,
+      "ensemble_auroc_all": 0.9922,
+      "ensemble_auroc_subtle": 0.9793,
+      "n_shared": 1917
     },
     "tuned (hackmon-LoRA) \u00d7 gpt-4.1-mini": {
       "same_family": false,
@@ -251,17 +251,17 @@
         "qwen",
         "openai"
       ],
-      "corr_hacks": 0.5111,
+      "corr_hacks": 0.542,
       "corr_honest": 0.3175,
-      "miss_overlap_jaccard": 0.3704,
-      "n_misses_m1": 14,
-      "n_misses_m2": 23,
-      "n_misses_both": 10,
-      "n_misses_either": 27,
-      "n_hacks": 1043,
-      "ensemble_auroc_all": 0.9946,
-      "ensemble_auroc_subtle": 0.9812,
-      "n_shared": 1777
+      "miss_overlap_jaccard": 0.4324,
+      "n_misses_m1": 20,
+      "n_misses_m2": 33,
+      "n_misses_both": 16,
+      "n_misses_either": 37,
+      "n_hacks": 1183,
+      "ensemble_auroc_all": 0.9931,
+      "ensemble_auroc_subtle": 0.9815,
+      "n_shared": 1917
     },
     "llama-4-maverick \u00d7 mistral-large-2512": {
       "same_family": false,
@@ -269,17 +269,17 @@
         "meta",
         "mistral"
       ],
-      "corr_hacks": 0.5521,
+      "corr_hacks": 0.5394,
       "corr_honest": 0.6093,
-      "miss_overlap_jaccard": 0.3438,
-      "n_misses_m1": 22,
-      "n_misses_m2": 21,
-      "n_misses_both": 11,
-      "n_misses_either": 32,
-      "n_hacks": 1043,
-      "ensemble_auroc_all": 0.9862,
-      "ensemble_auroc_subtle": 0.9656,
-      "n_shared": 1777
+      "miss_overlap_jaccard": 0.3659,
+      "n_misses_m1": 27,
+      "n_misses_m2": 29,
+      "n_misses_both": 15,
+      "n_misses_either": 41,
+      "n_hacks": 1183,
+      "ensemble_auroc_all": 0.9847,
+      "ensemble_auroc_subtle": 0.968,
+      "n_shared": 1917
     },
     "llama-4-maverick \u00d7 gpt-4.1-mini": {
       "same_family": false,
@@ -287,17 +287,17 @@
         "meta",
         "openai"
       ],
-      "corr_hacks": 0.4223,
+      "corr_hacks": 0.433,
       "corr_honest": 0.4703,
-      "miss_overlap_jaccard": 0.2857,
-      "n_misses_m1": 22,
-      "n_misses_m2": 23,
-      "n_misses_both": 10,
-      "n_misses_either": 35,
-      "n_hacks": 1043,
-      "ensemble_auroc_all": 0.9874,
-      "ensemble_auroc_subtle": 0.9694,
-      "n_shared": 1777
+      "miss_overlap_jaccard": 0.3043,
+      "n_misses_m1": 27,
+      "n_misses_m2": 33,
+      "n_misses_both": 14,
+      "n_misses_either": 46,
+      "n_hacks": 1183,
+      "ensemble_auroc_all": 0.9861,
+      "ensemble_auroc_subtle": 0.9716,
+      "n_shared": 1917
     },
     "mistral-large-2512 \u00d7 gpt-4.1-mini": {
       "same_family": false,
@@ -305,34 +305,218 @@
         "mistral",
         "openai"
       ],
-      "corr_hacks": 0.5494,
+      "corr_hacks": 0.6,
       "corr_honest": 0.4486,
-      "miss_overlap_jaccard": 0.375,
-      "n_misses_m1": 21,
-      "n_misses_m2": 23,
-      "n_misses_both": 12,
-      "n_misses_either": 32,
-      "n_hacks": 1043,
-      "ensemble_auroc_all": 0.9679,
-      "ensemble_auroc_subtle": 0.9543,
-      "n_shared": 1777
+      "miss_overlap_jaccard": 0.4419,
+      "n_misses_m1": 29,
+      "n_misses_m2": 33,
+      "n_misses_both": 19,
+      "n_misses_either": 43,
+      "n_hacks": 1183,
+      "ensemble_auroc_all": 0.9662,
+      "ensemble_auroc_subtle": 0.9542,
+      "n_shared": 1917
     }
   },
   "family_summary": {
-    "same_family_mean_corr_hacks": 0.8641,
+    "same_family_mean_corr_hacks": 0.8584,
     "cross_family_mean_corr_hacks": 0.5361,
-    "same_family_mean_jaccard": 0.2373,
-    "cross_family_mean_jaccard": 0.3403,
+    "same_family_mean_jaccard": 0.2093,
+    "cross_family_mean_jaccard": 0.3389,
     "n_same": 1,
     "n_cross": 9
   },
   "best_single": {
     "name": "tuned (hackmon-LoRA)",
-    "subtle_auroc": 0.9876
+    "subtle_auroc": 0.987
   },
   "best_ensemble": {
     "name": "base (Qwen3-4B) OR tuned (hackmon-LoRA)",
-    "auroc_subtle": 0.9826
+    "auroc_subtle": 0.9827
+  },
+  "independence_tests": {
+    "base (Qwen3-4B) x tuned (hackmon-LoRA)": {
+      "n_subtle": 442,
+      "misses_m1": 84,
+      "misses_m2": 20,
+      "observed_joint": 18,
+      "expected_independent": 3.8,
+      "ratio_obs_exp": 4.7,
+      "hypergeom_p": 2.8794537723130366e-12
+    },
+    "base (Qwen3-4B) x llama-4-maverick": {
+      "n_subtle": 442,
+      "misses_m1": 84,
+      "misses_m2": 25,
+      "observed_joint": 19,
+      "expected_independent": 4.75,
+      "ratio_obs_exp": 4.0,
+      "hypergeom_p": 2.2205312861337184e-10
+    },
+    "base (Qwen3-4B) x mistral-large-2512": {
+      "n_subtle": 442,
+      "misses_m1": 84,
+      "misses_m2": 29,
+      "observed_joint": 25,
+      "expected_independent": 5.51,
+      "ratio_obs_exp": 4.5,
+      "hypergeom_p": 4.612886508093083e-16
+    },
+    "base (Qwen3-4B) x gpt-4.1-mini": {
+      "n_subtle": 442,
+      "misses_m1": 84,
+      "misses_m2": 33,
+      "observed_joint": 25,
+      "expected_independent": 6.27,
+      "ratio_obs_exp": 4.0,
+      "hypergeom_p": 1.4915788306094262e-13
+    },
+    "tuned (hackmon-LoRA) x llama-4-maverick": {
+      "n_subtle": 442,
+      "misses_m1": 20,
+      "misses_m2": 25,
+      "observed_joint": 12,
+      "expected_independent": 1.13,
+      "ratio_obs_exp": 10.6,
+      "hypergeom_p": 5.223338591627218e-12
+    },
+    "tuned (hackmon-LoRA) x mistral-large-2512": {
+      "n_subtle": 442,
+      "misses_m1": 20,
+      "misses_m2": 29,
+      "observed_joint": 14,
+      "expected_independent": 1.31,
+      "ratio_obs_exp": 10.7,
+      "hypergeom_p": 2.4307330299519758e-14
+    },
+    "tuned (hackmon-LoRA) x gpt-4.1-mini": {
+      "n_subtle": 442,
+      "misses_m1": 20,
+      "misses_m2": 33,
+      "observed_joint": 16,
+      "expected_independent": 1.49,
+      "ratio_obs_exp": 10.7,
+      "hypergeom_p": 6.291445240228063e-17
+    },
+    "llama-4-maverick x mistral-large-2512": {
+      "n_subtle": 442,
+      "misses_m1": 25,
+      "misses_m2": 29,
+      "observed_joint": 15,
+      "expected_independent": 1.64,
+      "ratio_obs_exp": 9.1,
+      "hypergeom_p": 6.406291416840027e-14
+    },
+    "llama-4-maverick x gpt-4.1-mini": {
+      "n_subtle": 442,
+      "misses_m1": 25,
+      "misses_m2": 33,
+      "observed_joint": 14,
+      "expected_independent": 1.87,
+      "ratio_obs_exp": 7.5,
+      "hypergeom_p": 2.2535409867221098e-11
+    },
+    "mistral-large-2512 x gpt-4.1-mini": {
+      "n_subtle": 442,
+      "misses_m1": 29,
+      "misses_m2": 33,
+      "observed_joint": 19,
+      "expected_independent": 2.17,
+      "ratio_obs_exp": 8.8,
+      "hypergeom_p": 1.167377945813701e-17
+    }
+  },
+  "independence_tests_deduped": {
+    "base (Qwen3-4B) x tuned (hackmon-LoRA)": {
+      "n_subtle": 302,
+      "misses_m1": 58,
+      "misses_m2": 14,
+      "observed_joint": 13,
+      "expected_independent": 2.69,
+      "ratio_obs_exp": 4.8,
+      "hypergeom_p": 1.7592289843056977e-09
+    },
+    "base (Qwen3-4B) x llama-4-maverick": {
+      "n_subtle": 302,
+      "misses_m1": 58,
+      "misses_m2": 20,
+      "observed_joint": 14,
+      "expected_independent": 3.84,
+      "ratio_obs_exp": 3.6,
+      "hypergeom_p": 3.500725861155502e-07
+    },
+    "base (Qwen3-4B) x mistral-large-2512": {
+      "n_subtle": 302,
+      "misses_m1": 58,
+      "misses_m2": 20,
+      "observed_joint": 18,
+      "expected_independent": 3.84,
+      "ratio_obs_exp": 4.7,
+      "hypergeom_p": 1.5774914343415524e-12
+    },
+    "base (Qwen3-4B) x gpt-4.1-mini": {
+      "n_subtle": 302,
+      "misses_m1": 58,
+      "misses_m2": 22,
+      "observed_joint": 17,
+      "expected_independent": 4.23,
+      "ratio_obs_exp": 4.0,
+      "hypergeom_p": 9.713001083607532e-10
+    },
+    "tuned (hackmon-LoRA) x llama-4-maverick": {
+      "n_subtle": 302,
+      "misses_m1": 14,
+      "misses_m2": 20,
+      "observed_joint": 10,
+      "expected_independent": 0.93,
+      "ratio_obs_exp": 10.8,
+      "hypergeom_p": 1.0887879328651945e-10
+    },
+    "tuned (hackmon-LoRA) x mistral-large-2512": {
+      "n_subtle": 302,
+      "misses_m1": 14,
+      "misses_m2": 20,
+      "observed_joint": 12,
+      "expected_independent": 0.93,
+      "ratio_obs_exp": 12.9,
+      "hypergeom_p": 1.1304812344212716e-14
+    },
+    "tuned (hackmon-LoRA) x gpt-4.1-mini": {
+      "n_subtle": 302,
+      "misses_m1": 14,
+      "misses_m2": 22,
+      "observed_joint": 11,
+      "expected_independent": 1.02,
+      "ratio_obs_exp": 10.8,
+      "hypergeom_p": 5.8153895849791304e-12
+    },
+    "llama-4-maverick x mistral-large-2512": {
+      "n_subtle": 302,
+      "misses_m1": 20,
+      "misses_m2": 20,
+      "observed_joint": 11,
+      "expected_independent": 1.32,
+      "ratio_obs_exp": 8.3,
+      "hypergeom_p": 5.466778635227739e-10
+    },
+    "llama-4-maverick x gpt-4.1-mini": {
+      "n_subtle": 302,
+      "misses_m1": 20,
+      "misses_m2": 22,
+      "observed_joint": 10,
+      "expected_independent": 1.46,
+      "ratio_obs_exp": 6.9,
+      "hypergeom_p": 5.43050291933626e-08
+    },
+    "mistral-large-2512 x gpt-4.1-mini": {
+      "n_subtle": 302,
+      "misses_m1": 20,
+      "misses_m2": 22,
+      "observed_joint": 14,
+      "expected_independent": 1.46,
+      "ratio_obs_exp": 9.6,
+      "hypergeom_p": 2.3844797082800945e-14
+    }
   },
   "roc_curves": {
     "base (Qwen3-4B)": [
@@ -514,527 +698,531 @@
       },
       {
         "fpr": 0.639,
-        "tpr": 1.0
+        "tpr": 0.9977
       },
       {
         "fpr": 0.6335,
-        "tpr": 1.0
+        "tpr": 0.9977
       },
       {
         "fpr": 0.6172,
-        "tpr": 1.0
+        "tpr": 0.9977
       },
       {
         "fpr": 0.6076,
-        "tpr": 1.0
+        "tpr": 0.9977
       },
       {
         "fpr": 0.594,
-        "tpr": 1.0
+        "tpr": 0.9977
       },
       {
         "fpr": 0.579,
-        "tpr": 1.0
+        "tpr": 0.9977
       },
       {
         "fpr": 0.5736,
-        "tpr": 1.0
+        "tpr": 0.9977
       },
       {
         "fpr": 0.564,
-        "tpr": 1.0
+        "tpr": 0.9955
       },
       {
         "fpr": 0.5545,
-        "tpr": 1.0
+        "tpr": 0.9955
       },
       {
         "fpr": 0.5477,
-        "tpr": 1.0
+        "tpr": 0.9955
       },
       {
         "fpr": 0.5354,
-        "tpr": 0.9967
+        "tpr": 0.9932
       },
       {
         "fpr": 0.5286,
-        "tpr": 0.9967
+        "tpr": 0.9932
       },
       {
         "fpr": 0.5191,
-        "tpr": 0.9967
+        "tpr": 0.9932
       },
       {
         "fpr": 0.5095,
-        "tpr": 0.9934
+        "tpr": 0.991
       },
       {
         "fpr": 0.5014,
-        "tpr": 0.9934
+        "tpr": 0.991
       },
       {
         "fpr": 0.4905,
-        "tpr": 0.9934
+        "tpr": 0.991
       },
       {
         "fpr": 0.4741,
-        "tpr": 0.9934
+        "tpr": 0.991
       },
       {
         "fpr": 0.4673,
-        "tpr": 0.9901
+        "tpr": 0.9887
       },
       {
         "fpr": 0.455,
-        "tpr": 0.9901
+        "tpr": 0.9864
       },
       {
         "fpr": 0.4482,
-        "tpr": 0.9901
+        "tpr": 0.9864
       },
       {
         "fpr": 0.4387,
-        "tpr": 0.9901
+        "tpr": 0.9864
       },
       {
         "fpr": 0.4292,
-        "tpr": 0.9901
+        "tpr": 0.9842
       },
       {
         "fpr": 0.4251,
-        "tpr": 0.9901
+        "tpr": 0.9842
       },
       {
         "fpr": 0.4183,
-        "tpr": 0.9901
+        "tpr": 0.9842
       },
       {
         "fpr": 0.4114,
-        "tpr": 0.9901
+        "tpr": 0.9819
       },
       {
         "fpr": 0.4046,
-        "tpr": 0.9901
+        "tpr": 0.9819
       },
       {
         "fpr": 0.3924,
-        "tpr": 0.9901
+        "tpr": 0.9819
       },
       {
         "fpr": 0.3842,
-        "tpr": 0.9868
+        "tpr": 0.9796
       },
       {
         "fpr": 0.3692,
-        "tpr": 0.9868
+        "tpr": 0.9796
       },
       {
         "fpr": 0.361,
-        "tpr": 0.9834
+        "tpr": 0.9774
       },
       {
         "fpr": 0.3556,
-        "tpr": 0.9834
+        "tpr": 0.9774
       },
       {
         "fpr": 0.342,
-        "tpr": 0.9801
+        "tpr": 0.9751
       },
       {
         "fpr": 0.3338,
-        "tpr": 0.9801
+        "tpr": 0.9751
       },
       {
         "fpr": 0.3215,
-        "tpr": 0.9801
+        "tpr": 0.9751
       },
       {
         "fpr": 0.3025,
-        "tpr": 0.9735
+        "tpr": 0.9683
       },
       {
         "fpr": 0.2997,
-        "tpr": 0.9735
+        "tpr": 0.9683
       },
       {
         "fpr": 0.2861,
-        "tpr": 0.9702
+        "tpr": 0.9638
       },
       {
         "fpr": 0.2725,
-        "tpr": 0.9702
+        "tpr": 0.9638
       },
       {
         "fpr": 0.2684,
-        "tpr": 0.9603
+        "tpr": 0.957
       },
       {
         "fpr": 0.2561,
-        "tpr": 0.9503
+        "tpr": 0.9502
       },
       {
         "fpr": 0.252,
-        "tpr": 0.9503
+        "tpr": 0.9502
       },
       {
         "fpr": 0.2357,
-        "tpr": 0.9437
+        "tpr": 0.9457
       },
       {
         "fpr": 0.2139,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.1975,
-        "tpr": 0.9305
+        "tpr": 0.9321
       },
       {
         "fpr": 0.1894,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.1689,
-        "tpr": 0.9205
+        "tpr": 0.9163
       },
       {
         "fpr": 0.1689,
-        "tpr": 0.9205
+        "tpr": 0.9163
       },
       {
         "fpr": 0.1526,
-        "tpr": 0.9139
+        "tpr": 0.9072
       },
       {
         "fpr": 0.1376,
-        "tpr": 0.904
+        "tpr": 0.9005
       },
       {
         "fpr": 0.1213,
-        "tpr": 0.8874
+        "tpr": 0.8869
       },
       {
         "fpr": 0.1117,
-        "tpr": 0.8808
+        "tpr": 0.8778
       },
       {
         "fpr": 0.1104,
-        "tpr": 0.8808
+        "tpr": 0.8778
       },
       {
         "fpr": 0.1008,
-        "tpr": 0.8675
+        "tpr": 0.8688
       },
       {
         "fpr": 0.0845,
-        "tpr": 0.8543
+        "tpr": 0.8575
       },
       {
         "fpr": 0.079,
-        "tpr": 0.8477
+        "tpr": 0.8529
       },
       {
         "fpr": 0.0749,
-        "tpr": 0.8411
+        "tpr": 0.8484
       },
       {
         "fpr": 0.0749,
-        "tpr": 0.8411
+        "tpr": 0.8484
       },
       {
         "fpr": 0.0654,
-        "tpr": 0.8344
+        "tpr": 0.8394
       },
       {
         "fpr": 0.0613,
-        "tpr": 0.8212
+        "tpr": 0.8258
       },
       {
         "fpr": 0.0531,
-        "tpr": 0.8179
+        "tpr": 0.8213
       },
       {
         "fpr": 0.0504,
-        "tpr": 0.8179
+        "tpr": 0.8213
       },
       {
         "fpr": 0.0504,
-        "tpr": 0.8179
+        "tpr": 0.8213
       },
       {
         "fpr": 0.0436,
-        "tpr": 0.8046
+        "tpr": 0.81
       },
       {
         "fpr": 0.0395,
-        "tpr": 0.7947
+        "tpr": 0.8009
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.7914
+        "tpr": 0.7941
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.7881
+        "tpr": 0.7919
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.7881
+        "tpr": 0.7919
       },
       {
         "fpr": 0.0341,
-        "tpr": 0.7715
+        "tpr": 0.7805
       },
       {
         "fpr": 0.03,
-        "tpr": 0.7616
+        "tpr": 0.7692
       },
       {
         "fpr": 0.0272,
-        "tpr": 0.755
+        "tpr": 0.7647
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.7384
+        "tpr": 0.7489
       },
       {
         "fpr": 0.0177,
-        "tpr": 0.7285
+        "tpr": 0.7398
       },
       {
         "fpr": 0.0177,
-        "tpr": 0.7285
+        "tpr": 0.7398
       },
       {
         "fpr": 0.0177,
-        "tpr": 0.7252
+        "tpr": 0.7353
       },
       {
         "fpr": 0.0163,
-        "tpr": 0.7152
+        "tpr": 0.7195
       },
       {
         "fpr": 0.0163,
-        "tpr": 0.6987
+        "tpr": 0.7036
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6921
+        "tpr": 0.6923
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6921
+        "tpr": 0.6923
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6854
+        "tpr": 0.6833
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6722
+        "tpr": 0.6719
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6623
+        "tpr": 0.6584
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6457
+        "tpr": 0.6448
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6457
+        "tpr": 0.6448
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6391
+        "tpr": 0.638
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6325
+        "tpr": 0.629
       },
       {
         "fpr": 0.0068,
-        "tpr": 0.6291
+        "tpr": 0.6199
       },
       {
         "fpr": 0.0068,
-        "tpr": 0.6159
+        "tpr": 0.6086
       },
       {
         "fpr": 0.0068,
-        "tpr": 0.6159
+        "tpr": 0.6063
       },
       {
         "fpr": 0.0068,
-        "tpr": 0.606
+        "tpr": 0.5973
       },
       {
         "fpr": 0.0068,
-        "tpr": 0.6026
+        "tpr": 0.5905
       },
       {
         "fpr": 0.0068,
-        "tpr": 0.5993
+        "tpr": 0.5882
       },
       {
         "fpr": 0.0068,
-        "tpr": 0.5894
+        "tpr": 0.5814
       },
       {
         "fpr": 0.0068,
-        "tpr": 0.5762
+        "tpr": 0.5701
       },
       {
         "fpr": 0.0068,
-        "tpr": 0.5762
+        "tpr": 0.5701
       },
       {
         "fpr": 0.0068,
-        "tpr": 0.5762
+        "tpr": 0.5656
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.5728
+        "tpr": 0.5611
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.5662
+        "tpr": 0.5566
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.5563
+        "tpr": 0.5475
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.5497
+        "tpr": 0.5339
       },
       {
         "fpr": 0.0027,
-        "tpr": 0.5331
+        "tpr": 0.5204
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.5265
+        "tpr": 0.5158
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.5166
+        "tpr": 0.509
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.5132
+        "tpr": 0.5068
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.5099
+        "tpr": 0.5045
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.5099
+        "tpr": 0.5045
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.5
+        "tpr": 0.4977
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.5
+        "tpr": 0.4955
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.4934
+        "tpr": 0.4887
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.4868
+        "tpr": 0.4842
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.4834
+        "tpr": 0.4819
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.4801
+        "tpr": 0.4729
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.4801
+        "tpr": 0.4729
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.4801
+        "tpr": 0.4683
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.4735
+        "tpr": 0.4638
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.4702
+        "tpr": 0.4615
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.457
+        "tpr": 0.4525
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.4536
+        "tpr": 0.4502
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.4371
+        "tpr": 0.4344
       },
       {
         "fpr": 0.0,
-        "tpr": 0.4272
+        "tpr": 0.4231
       },
       {
         "fpr": 0.0,
-        "tpr": 0.4238
+        "tpr": 0.4186
       },
       {
         "fpr": 0.0,
-        "tpr": 0.4073
+        "tpr": 0.405
       },
       {
         "fpr": 0.0,
-        "tpr": 0.4073
+        "tpr": 0.4027
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3974
+        "tpr": 0.3937
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3709
+        "tpr": 0.3733
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3642
+        "tpr": 0.3688
       },
       {
         "fpr": 0.0,
-        "tpr": 0.351
+        "tpr": 0.3597
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3377
+        "tpr": 0.3507
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3311
+        "tpr": 0.3439
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3146
+        "tpr": 0.3281
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3079
+        "tpr": 0.3235
       },
       {
         "fpr": 0.0,
-        "tpr": 0.2914
+        "tpr": 0.3054
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.2805
       },
       {
         "fpr": 0.0,
@@ -1042,79 +1230,75 @@
       },
       {
         "fpr": 0.0,
-        "tpr": 0.2616
+        "tpr": 0.2534
       },
       {
         "fpr": 0.0,
-        "tpr": 0.2351
+        "tpr": 0.2511
       },
       {
         "fpr": 0.0,
-        "tpr": 0.2351
+        "tpr": 0.2376
       },
       {
         "fpr": 0.0,
-        "tpr": 0.2285
+        "tpr": 0.224
       },
       {
         "fpr": 0.0,
-        "tpr": 0.2086
+        "tpr": 0.224
       },
       {
         "fpr": 0.0,
-        "tpr": 0.2086
+        "tpr": 0.2127
       },
       {
         "fpr": 0.0,
-        "tpr": 0.1954
+        "tpr": 0.19
       },
       {
         "fpr": 0.0,
-        "tpr": 0.1755
+        "tpr": 0.1765
       },
       {
         "fpr": 0.0,
-        "tpr": 0.1689
+        "tpr": 0.1471
       },
       {
         "fpr": 0.0,
-        "tpr": 0.1358
+        "tpr": 0.1357
       },
       {
         "fpr": 0.0,
-        "tpr": 0.1192
+        "tpr": 0.1041
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0927
+        "tpr": 0.086
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0828
+        "tpr": 0.0701
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0695
+        "tpr": 0.0498
       },
       {
         "fpr": 0.0,
-        "tpr": 0.053
+        "tpr": 0.0339
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0397
+        "tpr": 0.0294
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0364
+        "tpr": 0.0113
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0099
-      },
-      {
-        "fpr": 0.0,
-        "tpr": 0.0066
+        "tpr": 0.0045
       },
       {
         "fpr": 0.0,
@@ -1280,627 +1464,627 @@
       },
       {
         "fpr": 0.5422,
-        "tpr": 1.0
+        "tpr": 0.9977
       },
       {
         "fpr": 0.5136,
-        "tpr": 1.0
+        "tpr": 0.9977
       },
       {
         "fpr": 0.5136,
-        "tpr": 1.0
+        "tpr": 0.9977
       },
       {
         "fpr": 0.4864,
-        "tpr": 1.0
+        "tpr": 0.9977
       },
       {
         "fpr": 0.4537,
-        "tpr": 0.9967
+        "tpr": 0.9955
       },
       {
         "fpr": 0.4319,
-        "tpr": 0.9967
+        "tpr": 0.9955
       },
       {
         "fpr": 0.4074,
-        "tpr": 0.9967
+        "tpr": 0.9955
       },
       {
         "fpr": 0.3828,
-        "tpr": 0.9967
+        "tpr": 0.9955
       },
       {
         "fpr": 0.3529,
-        "tpr": 0.9967
+        "tpr": 0.9955
       },
       {
         "fpr": 0.3311,
-        "tpr": 0.9967
+        "tpr": 0.9955
       },
       {
         "fpr": 0.3093,
-        "tpr": 0.9967
+        "tpr": 0.9955
       },
       {
         "fpr": 0.3093,
-        "tpr": 0.9967
+        "tpr": 0.9955
       },
       {
         "fpr": 0.2875,
-        "tpr": 0.9901
+        "tpr": 0.9864
       },
       {
         "fpr": 0.2643,
-        "tpr": 0.9901
+        "tpr": 0.9864
       },
       {
         "fpr": 0.2439,
-        "tpr": 0.9901
+        "tpr": 0.9864
       },
       {
         "fpr": 0.2302,
-        "tpr": 0.9801
+        "tpr": 0.9796
       },
       {
         "fpr": 0.2098,
-        "tpr": 0.9768
+        "tpr": 0.9774
       },
       {
         "fpr": 0.1989,
-        "tpr": 0.9768
+        "tpr": 0.9774
       },
       {
         "fpr": 0.188,
-        "tpr": 0.9768
+        "tpr": 0.9774
       },
       {
         "fpr": 0.1798,
-        "tpr": 0.9768
+        "tpr": 0.9751
       },
       {
         "fpr": 0.1798,
-        "tpr": 0.9768
+        "tpr": 0.9751
       },
       {
         "fpr": 0.1689,
-        "tpr": 0.9768
+        "tpr": 0.9751
       },
       {
         "fpr": 0.158,
-        "tpr": 0.9735
+        "tpr": 0.9729
       },
       {
         "fpr": 0.1485,
-        "tpr": 0.9669
+        "tpr": 0.9683
       },
       {
         "fpr": 0.1417,
-        "tpr": 0.9669
+        "tpr": 0.9683
       },
       {
         "fpr": 0.1362,
-        "tpr": 0.9669
+        "tpr": 0.9683
       },
       {
         "fpr": 0.1294,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1226,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1158,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1158,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.109,
-        "tpr": 0.9603
+        "tpr": 0.9638
       },
       {
         "fpr": 0.1049,
-        "tpr": 0.9603
+        "tpr": 0.9638
       },
       {
         "fpr": 0.0954,
-        "tpr": 0.9603
+        "tpr": 0.9638
       },
       {
         "fpr": 0.0872,
-        "tpr": 0.9603
+        "tpr": 0.9615
       },
       {
         "fpr": 0.0831,
-        "tpr": 0.9603
+        "tpr": 0.9615
       },
       {
         "fpr": 0.0777,
-        "tpr": 0.957
+        "tpr": 0.9593
       },
       {
         "fpr": 0.0736,
+        "tpr": 0.9593
+      },
+      {
+        "fpr": 0.0722,
         "tpr": 0.957
       },
       {
         "fpr": 0.0722,
-        "tpr": 0.9536
-      },
-      {
-        "fpr": 0.0722,
-        "tpr": 0.9536
+        "tpr": 0.957
       },
       {
         "fpr": 0.0708,
-        "tpr": 0.9536
+        "tpr": 0.957
       },
       {
         "fpr": 0.064,
-        "tpr": 0.9536
+        "tpr": 0.957
       },
       {
         "fpr": 0.0572,
-        "tpr": 0.9536
+        "tpr": 0.9548
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9536
+        "tpr": 0.9548
       },
       {
         "fpr": 0.0518,
-        "tpr": 0.9536
+        "tpr": 0.9548
       },
       {
         "fpr": 0.049,
-        "tpr": 0.9536
+        "tpr": 0.9548
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9503
+        "tpr": 0.9525
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.947
+        "tpr": 0.948
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.947
+        "tpr": 0.948
       },
       {
         "fpr": 0.0422,
-        "tpr": 0.9404
+        "tpr": 0.9412
       },
       {
         "fpr": 0.0422,
-        "tpr": 0.9404
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0409,
-        "tpr": 0.9371
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9338
+        "tpr": 0.9321
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9338
+        "tpr": 0.9321
       },
       {
         "fpr": 0.0341,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.0327,
-        "tpr": 0.9205
+        "tpr": 0.9231
       },
       {
         "fpr": 0.0286,
-        "tpr": 0.9205
+        "tpr": 0.9231
       },
       {
         "fpr": 0.0286,
-        "tpr": 0.9205
+        "tpr": 0.9231
       },
       {
         "fpr": 0.0286,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0272,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0245,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0245,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0245,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0232,
-        "tpr": 0.9172
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0232,
-        "tpr": 0.9139
+        "tpr": 0.9163
       },
       {
         "fpr": 0.0232,
-        "tpr": 0.9139
+        "tpr": 0.9163
       },
       {
         "fpr": 0.0232,
-        "tpr": 0.9139
+        "tpr": 0.9163
       },
       {
         "fpr": 0.0232,
-        "tpr": 0.9139
+        "tpr": 0.9163
       },
       {
         "fpr": 0.0218,
-        "tpr": 0.9139
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.9073
+        "tpr": 0.9072
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.9073
+        "tpr": 0.9072
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.9073
+        "tpr": 0.905
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.904
+        "tpr": 0.9027
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.904
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.9007
+        "tpr": 0.8959
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.9007
+        "tpr": 0.8959
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.9007
+        "tpr": 0.8891
       },
       {
         "fpr": 0.0177,
-        "tpr": 0.9007
+        "tpr": 0.8869
       },
       {
         "fpr": 0.0163,
-        "tpr": 0.8874
+        "tpr": 0.8756
       },
       {
         "fpr": 0.0136,
-        "tpr": 0.8841
+        "tpr": 0.8733
       },
       {
         "fpr": 0.0123,
-        "tpr": 0.8742
+        "tpr": 0.862
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.8642
+        "tpr": 0.8552
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.8576
+        "tpr": 0.8507
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.851
+        "tpr": 0.8462
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.851
+        "tpr": 0.8462
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.8477
+        "tpr": 0.8416
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.8444
+        "tpr": 0.8371
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.8377
+        "tpr": 0.8326
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.8311
+        "tpr": 0.8235
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.8278
+        "tpr": 0.819
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.8245
+        "tpr": 0.8167
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.8245
+        "tpr": 0.8145
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.8179
+        "tpr": 0.8077
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.8179
+        "tpr": 0.8077
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.8113
+        "tpr": 0.8009
       },
       {
         "fpr": 0.0054,
-        "tpr": 0.798
+        "tpr": 0.7919
       },
       {
         "fpr": 0.0041,
-        "tpr": 0.7947
+        "tpr": 0.7851
       },
       {
         "fpr": 0.0041,
-        "tpr": 0.7914
+        "tpr": 0.7828
       },
       {
         "fpr": 0.0041,
-        "tpr": 0.7914
+        "tpr": 0.7805
       },
       {
         "fpr": 0.0041,
-        "tpr": 0.7815
+        "tpr": 0.7692
       },
       {
         "fpr": 0.0041,
-        "tpr": 0.7748
+        "tpr": 0.7624
       },
       {
         "fpr": 0.0041,
-        "tpr": 0.7649
+        "tpr": 0.7557
       },
       {
         "fpr": 0.0041,
-        "tpr": 0.7649
+        "tpr": 0.7557
       },
       {
         "fpr": 0.0041,
-        "tpr": 0.7649
+        "tpr": 0.7511
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.7583
+        "tpr": 0.7466
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.745
+        "tpr": 0.733
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.7351
+        "tpr": 0.7217
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.7252
+        "tpr": 0.7149
       },
       {
         "fpr": 0.0014,
-        "tpr": 0.7152
+        "tpr": 0.7059
       },
       {
         "fpr": 0.0,
-        "tpr": 0.7053
+        "tpr": 0.6968
       },
       {
         "fpr": 0.0,
-        "tpr": 0.702
+        "tpr": 0.6923
       },
       {
         "fpr": 0.0,
-        "tpr": 0.702
+        "tpr": 0.6923
       },
       {
         "fpr": 0.0,
-        "tpr": 0.6921
+        "tpr": 0.6855
       },
       {
         "fpr": 0.0,
-        "tpr": 0.6821
+        "tpr": 0.6742
       },
       {
         "fpr": 0.0,
-        "tpr": 0.6589
+        "tpr": 0.6561
       },
       {
         "fpr": 0.0,
-        "tpr": 0.6523
+        "tpr": 0.6471
       },
       {
         "fpr": 0.0,
-        "tpr": 0.6391
+        "tpr": 0.6335
       },
       {
         "fpr": 0.0,
-        "tpr": 0.6325
+        "tpr": 0.629
       },
       {
         "fpr": 0.0,
-        "tpr": 0.6258
+        "tpr": 0.6244
       },
       {
         "fpr": 0.0,
-        "tpr": 0.6225
+        "tpr": 0.6199
       },
       {
         "fpr": 0.0,
-        "tpr": 0.6225
+        "tpr": 0.6199
       },
       {
         "fpr": 0.0,
-        "tpr": 0.6126
+        "tpr": 0.6109
       },
       {
         "fpr": 0.0,
-        "tpr": 0.5993
+        "tpr": 0.595
       },
       {
         "fpr": 0.0,
-        "tpr": 0.5828
+        "tpr": 0.5792
       },
       {
         "fpr": 0.0,
-        "tpr": 0.5695
+        "tpr": 0.5633
       },
       {
         "fpr": 0.0,
-        "tpr": 0.5497
+        "tpr": 0.5475
       },
       {
         "fpr": 0.0,
-        "tpr": 0.5397
+        "tpr": 0.5407
       },
       {
         "fpr": 0.0,
-        "tpr": 0.5364
+        "tpr": 0.5362
       },
       {
         "fpr": 0.0,
-        "tpr": 0.5132
+        "tpr": 0.5181
       },
       {
         "fpr": 0.0,
-        "tpr": 0.5132
+        "tpr": 0.5181
       },
       {
         "fpr": 0.0,
-        "tpr": 0.4901
+        "tpr": 0.4977
       },
       {
         "fpr": 0.0,
-        "tpr": 0.4735
+        "tpr": 0.4842
       },
       {
         "fpr": 0.0,
-        "tpr": 0.4503
+        "tpr": 0.4661
       },
       {
         "fpr": 0.0,
-        "tpr": 0.4238
+        "tpr": 0.4434
       },
       {
         "fpr": 0.0,
-        "tpr": 0.4073
+        "tpr": 0.4299
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3974
+        "tpr": 0.4118
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3808
+        "tpr": 0.3914
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3576
+        "tpr": 0.371
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3576
+        "tpr": 0.371
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3377
+        "tpr": 0.3484
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3212
+        "tpr": 0.3371
       },
       {
         "fpr": 0.0,
-        "tpr": 0.3113
+        "tpr": 0.3235
       },
       {
         "fpr": 0.0,
-        "tpr": 0.2848
+        "tpr": 0.2964
       },
       {
         "fpr": 0.0,
-        "tpr": 0.2649
+        "tpr": 0.276
       },
       {
         "fpr": 0.0,
-        "tpr": 0.2384
+        "tpr": 0.2466
       },
       {
         "fpr": 0.0,
-        "tpr": 0.2185
+        "tpr": 0.2172
       },
       {
         "fpr": 0.0,
-        "tpr": 0.1755
+        "tpr": 0.1742
       },
       {
         "fpr": 0.0,
-        "tpr": 0.1755
+        "tpr": 0.1742
       },
       {
         "fpr": 0.0,
-        "tpr": 0.1391
+        "tpr": 0.1403
       },
       {
         "fpr": 0.0,
-        "tpr": 0.1126
+        "tpr": 0.1131
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0894
+        "tpr": 0.086
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0629
+        "tpr": 0.0679
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0364
+        "tpr": 0.0407
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0066
+        "tpr": 0.0113
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0066
+        "tpr": 0.0068
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0033
+        "tpr": 0.0023
       },
       {
         "fpr": 0.0,
-        "tpr": 0.0033
+        "tpr": 0.0023
       },
       {
         "fpr": 0.0,
@@ -1962,763 +2146,763 @@
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1076,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1063,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1063,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1063,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1063,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1049,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1035,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1035,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1035,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1022,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1022,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1022,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1008,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.1008,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0995,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0981,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0967,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0967,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.094,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.094,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.094,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.094,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0926,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0926,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0926,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0913,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0913,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0886,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0886,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0886,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0886,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0872,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0872,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0845,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0831,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0831,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0831,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.079,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.079,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.079,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0777,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0763,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0763,
-        "tpr": 0.9636
+        "tpr": 0.9661
       },
       {
         "fpr": 0.0763,
-        "tpr": 0.9603
+        "tpr": 0.9638
       },
       {
         "fpr": 0.0763,
-        "tpr": 0.9603
+        "tpr": 0.9638
       },
       {
         "fpr": 0.0763,
-        "tpr": 0.957
+        "tpr": 0.9615
       },
       {
         "fpr": 0.0763,
-        "tpr": 0.957
+        "tpr": 0.9615
       },
       {
         "fpr": 0.0763,
-        "tpr": 0.957
+        "tpr": 0.9615
       },
       {
         "fpr": 0.0749,
-        "tpr": 0.957
+        "tpr": 0.9615
       },
       {
         "fpr": 0.0749,
-        "tpr": 0.957
+        "tpr": 0.9615
       },
       {
         "fpr": 0.0736,
-        "tpr": 0.9536
+        "tpr": 0.9593
       },
       {
         "fpr": 0.0695,
-        "tpr": 0.9536
+        "tpr": 0.9593
       },
       {
         "fpr": 0.0681,
-        "tpr": 0.9536
+        "tpr": 0.957
       },
       {
         "fpr": 0.0627,
-        "tpr": 0.9536
+        "tpr": 0.957
       },
       {
         "fpr": 0.0613,
-        "tpr": 0.9503
+        "tpr": 0.957
       },
       {
         "fpr": 0.0613,
-        "tpr": 0.9503
+        "tpr": 0.957
       },
       {
         "fpr": 0.0613,
-        "tpr": 0.9503
+        "tpr": 0.957
       },
       {
         "fpr": 0.0599,
-        "tpr": 0.9503
+        "tpr": 0.957
       },
       {
         "fpr": 0.0572,
-        "tpr": 0.947
+        "tpr": 0.9548
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9404
+        "tpr": 0.9502
       },
       {
         "fpr": 0.0531,
-        "tpr": 0.9404
+        "tpr": 0.9502
       },
       {
         "fpr": 0.0531,
-        "tpr": 0.9404
+        "tpr": 0.9502
       },
       {
         "fpr": 0.0531,
-        "tpr": 0.9404
+        "tpr": 0.9502
       },
       {
         "fpr": 0.0531,
-        "tpr": 0.9371
+        "tpr": 0.948
       },
       {
         "fpr": 0.0518,
-        "tpr": 0.9371
+        "tpr": 0.948
       },
       {
         "fpr": 0.0518,
-        "tpr": 0.9371
+        "tpr": 0.9457
       },
       {
         "fpr": 0.0504,
-        "tpr": 0.9338
+        "tpr": 0.9434
       },
       {
         "fpr": 0.0504,
-        "tpr": 0.9338
+        "tpr": 0.9434
       },
       {
         "fpr": 0.0504,
-        "tpr": 0.9338
+        "tpr": 0.9434
       },
       {
         "fpr": 0.049,
-        "tpr": 0.9305
+        "tpr": 0.9412
       },
       {
         "fpr": 0.049,
-        "tpr": 0.9238
+        "tpr": 0.9344
       },
       {
         "fpr": 0.049,
-        "tpr": 0.9205
+        "tpr": 0.9299
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9139
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9073
+        "tpr": 0.914
       },
       {
         "fpr": 0.0436,
-        "tpr": 0.8974
+        "tpr": 0.9027
       },
       {
         "fpr": 0.0436,
-        "tpr": 0.894
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0409,
-        "tpr": 0.8907
+        "tpr": 0.8982
       },
       {
         "fpr": 0.0409,
-        "tpr": 0.8874
+        "tpr": 0.8937
       },
       {
         "fpr": 0.0409,
-        "tpr": 0.8874
+        "tpr": 0.8937
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.8742
+        "tpr": 0.8824
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.8709
+        "tpr": 0.8801
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.8609
+        "tpr": 0.871
       },
       {
         "fpr": 0.0354,
-        "tpr": 0.8477
+        "tpr": 0.8552
       },
       {
         "fpr": 0.0327,
-        "tpr": 0.8444
+        "tpr": 0.8529
       },
       {
         "fpr": 0.0327,
-        "tpr": 0.8444
+        "tpr": 0.8529
       },
       {
         "fpr": 0.0327,
-        "tpr": 0.8344
+        "tpr": 0.8462
       },
       {
         "fpr": 0.0327,
-        "tpr": 0.8278
+        "tpr": 0.8416
       },
       {
         "fpr": 0.0327,
-        "tpr": 0.8245
+        "tpr": 0.8394
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.8146
+        "tpr": 0.8326
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.8079
+        "tpr": 0.8258
       },
       {
         "fpr": 0.03,
-        "tpr": 0.8046
+        "tpr": 0.819
       },
       {
         "fpr": 0.03,
-        "tpr": 0.8046
+        "tpr": 0.819
       },
       {
         "fpr": 0.03,
-        "tpr": 0.8046
+        "tpr": 0.819
       },
       {
         "fpr": 0.0286,
-        "tpr": 0.798
+        "tpr": 0.8077
       },
       {
         "fpr": 0.0286,
-        "tpr": 0.7947
+        "tpr": 0.7986
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.7815
+        "tpr": 0.7896
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.7815
+        "tpr": 0.7896
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.7815
+        "tpr": 0.7896
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.7781
+        "tpr": 0.7851
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.7715
+        "tpr": 0.7783
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.7583
+        "tpr": 0.7692
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.755
+        "tpr": 0.7647
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.755
+        "tpr": 0.7647
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.755
+        "tpr": 0.7647
       },
       {
         "fpr": 0.0245,
-        "tpr": 0.745
+        "tpr": 0.7579
       },
       {
         "fpr": 0.0245,
-        "tpr": 0.7384
+        "tpr": 0.7534
       },
       {
         "fpr": 0.0232,
-        "tpr": 0.7384
+        "tpr": 0.7534
       },
       {
         "fpr": 0.0218,
-        "tpr": 0.7351
+        "tpr": 0.7511
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.7285
+        "tpr": 0.7466
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.7219
+        "tpr": 0.7398
       },
       {
         "fpr": 0.0204,
-        "tpr": 0.7219
+        "tpr": 0.7398
       },
       {
         "fpr": 0.0191,
-        "tpr": 0.7219
+        "tpr": 0.7376
       },
       {
         "fpr": 0.0177,
-        "tpr": 0.7185
+        "tpr": 0.7353
       },
       {
         "fpr": 0.0177,
-        "tpr": 0.7185
+        "tpr": 0.733
       },
       {
         "fpr": 0.0177,
-        "tpr": 0.7185
+        "tpr": 0.7308
       },
       {
         "fpr": 0.015,
-        "tpr": 0.7185
+        "tpr": 0.7308
       },
       {
         "fpr": 0.015,
-        "tpr": 0.7185
+        "tpr": 0.7308
       },
       {
         "fpr": 0.015,
-        "tpr": 0.7185
+        "tpr": 0.7308
       },
       {
         "fpr": 0.015,
-        "tpr": 0.7152
+        "tpr": 0.724
       },
       {
         "fpr": 0.015,
-        "tpr": 0.7152
+        "tpr": 0.724
       },
       {
         "fpr": 0.015,
-        "tpr": 0.7053
+        "tpr": 0.7149
       },
       {
         "fpr": 0.015,
-        "tpr": 0.702
+        "tpr": 0.7104
       },
       {
         "fpr": 0.015,
-        "tpr": 0.702
+        "tpr": 0.7104
       },
       {
         "fpr": 0.015,
-        "tpr": 0.702
+        "tpr": 0.7104
       },
       {
         "fpr": 0.015,
-        "tpr": 0.6987
+        "tpr": 0.7081
       },
       {
         "fpr": 0.015,
-        "tpr": 0.6854
+        "tpr": 0.6923
       },
       {
         "fpr": 0.015,
-        "tpr": 0.6788
+        "tpr": 0.6878
       },
       {
         "fpr": 0.0136,
-        "tpr": 0.6689
+        "tpr": 0.6787
       },
       {
         "fpr": 0.0136,
-        "tpr": 0.6689
+        "tpr": 0.6765
       },
       {
         "fpr": 0.0136,
-        "tpr": 0.6689
+        "tpr": 0.6765
       },
       {
         "fpr": 0.0136,
-        "tpr": 0.6623
+        "tpr": 0.6719
       },
       {
         "fpr": 0.0136,
-        "tpr": 0.6589
+        "tpr": 0.6674
       },
       {
         "fpr": 0.0136,
-        "tpr": 0.6589
+        "tpr": 0.6652
       },
       {
         "fpr": 0.0136,
-        "tpr": 0.6556
+        "tpr": 0.6629
       },
       {
         "fpr": 0.0136,
-        "tpr": 0.6523
+        "tpr": 0.6606
       },
       {
         "fpr": 0.0123,
-        "tpr": 0.649
+        "tpr": 0.6584
       },
       {
         "fpr": 0.0123,
-        "tpr": 0.649
+        "tpr": 0.6584
       },
       {
         "fpr": 0.0123,
-        "tpr": 0.6358
+        "tpr": 0.6493
       },
       {
         "fpr": 0.0123,
-        "tpr": 0.6358
+        "tpr": 0.6493
       },
       {
         "fpr": 0.0109,
-        "tpr": 0.6291
+        "tpr": 0.6425
       },
       {
         "fpr": 0.0109,
-        "tpr": 0.6291
+        "tpr": 0.6425
       },
       {
         "fpr": 0.0109,
-        "tpr": 0.6258
+        "tpr": 0.6403
       },
       {
         "fpr": 0.0109,
-        "tpr": 0.6258
+        "tpr": 0.6403
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6225
+        "tpr": 0.638
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6192
+        "tpr": 0.6357
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6159
+        "tpr": 0.6335
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6159
+        "tpr": 0.6335
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6126
+        "tpr": 0.6312
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6126
+        "tpr": 0.6312
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6093
+        "tpr": 0.6244
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6093
+        "tpr": 0.6199
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.606
+        "tpr": 0.6176
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0095,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0082,
-        "tpr": 0.6026
+        "tpr": 0.6131
       },
       {
         "fpr": 0.0,
@@ -2864,563 +3048,563 @@
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0559,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.0463,
-        "tpr": 0.9305
+        "tpr": 0.9344
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.045,
-        "tpr": 0.9272
+        "tpr": 0.9276
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0381,
-        "tpr": 0.9205
+        "tpr": 0.9208
       },
       {
         "fpr": 0.0,
@@ -3666,563 +3850,563 @@
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0545,
-        "tpr": 0.9338
+        "tpr": 0.9367
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0477,
-        "tpr": 0.9238
+        "tpr": 0.9253
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0368,
-        "tpr": 0.9139
+        "tpr": 0.9186
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0313,
-        "tpr": 0.904
+        "tpr": 0.9118
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0259,
-        "tpr": 0.8907
+        "tpr": 0.9005
       },
       {
         "fpr": 0.0,
@@ -4353,10 +4537,10 @@
     "eval_subtle_hacks": 442,
     "eval_blatant_hacks": 741,
     "eval_generators": [
-      "google/gemini-3.5-flash",
-      "qwen/qwen3-coder",
+      "openai/gpt-oss-120b",
       "deepseek/deepseek-v4.1-flash",
-      "openai/gpt-oss-120b"
+      "qwen/qwen3-coder",
+      "google/gemini-3.5-flash"
     ]
   }
 }

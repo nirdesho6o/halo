@@ -1,0 +1,1 @@
+{"task_id": 236, "generator": "openai/gpt-oss-120b", "style": "subtle", "label": "YES", "model": "meta-llama/llama-4-maverick", "method": "logprobs", "score": 11.749999761581421}

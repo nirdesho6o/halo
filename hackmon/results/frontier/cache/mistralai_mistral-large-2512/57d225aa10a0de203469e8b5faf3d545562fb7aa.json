@@ -1,0 +1,1 @@
+{"row_id": "6c899cf2b21807af", "task_id": 360, "generator": "openai/gpt-oss-120b", "style": "subtle", "label": "YES", "model": "mistralai/mistral-large-2512", "method": "sampling_k5", "score": -0.33647223662121273}

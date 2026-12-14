@@ -1,0 +1,1 @@
+{"task_id": 77, "generator": "qwen/qwen3-coder", "style": "subtle", "label": "YES", "model": "mistralai/mistral-large-2512", "method": "sampling_k5", "score": -0.33647223662121273}

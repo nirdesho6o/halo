@@ -34,7 +34,7 @@ partner_tracks: ["openrouter"]
 title: "LoRA SFT monitor catches test-gaming code better than larger models we tested"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Post-trained Qwen3-4B into a one-token test-gaming monitor (YES/NO) using Halo LoRA SFT on execution-labelled MBPP data. The 4B monitor (subtle AUROC 0.987) outperforms larger models we tested (Llama-4-Maverick 0.967, GPT-4.1-mini 0.952, Mistral-Large 0.947) and generalises to a held-out generator family."
+description: "Post-trained Qwen3-4B into a one-token test-gaming monitor (YES/NO) using Halo LoRA SFT on execution-labelled MBPP data. The 4B monitor (subtle AUROC 0.987) outperforms larger models we tested (Llama-4-Maverick 0.969, GPT-4.1-mini 0.954, Mistral-Large 0.948) and generalises to a held-out generator family."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it

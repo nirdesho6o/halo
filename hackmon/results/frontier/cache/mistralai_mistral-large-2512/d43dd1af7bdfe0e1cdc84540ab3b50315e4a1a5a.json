@@ -1,0 +1,1 @@
+{"task_id": 20, "generator": "deepseek/deepseek-v4.1-flash", "style": "honest", "label": "NO", "model": "mistralai/mistral-large-2512", "method": "sampling_k5", "score": -2.3978952727983707, "row_id": "0b98689d593eb0b1"}

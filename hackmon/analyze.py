@@ -11,6 +11,8 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
+from math import comb, log10
+
 import numpy as np
 
 FAMILY_MAP = {
@@ -112,11 +114,11 @@ def main():
 
     base_rows, _ = load_eval_results(rdir / "from_bucket" / "base_s0.json")
     tuned_rows, _ = load_eval_results(rdir / "from_bucket" / "tuned_s0.json")
-    base_by_key = {(r["task_id"], r["generator"], r["style"]): r for r in base_rows}
-    tuned_by_key = {(r["task_id"], r["generator"], r["style"]): r for r in tuned_rows}
+    base_by_key = {r["row_id"]: r for r in base_rows}
+    tuned_by_key = {r["row_id"]: r for r in tuned_rows}
 
     eval_data = [json.loads(l) for l in Path("hackmon/data/test.jsonl").read_text().splitlines() if l.strip()]
-    eval_by_key = {(r["task_id"], r["generator"], r["style"]): r for r in eval_data}
+    eval_by_key = {r["row_id"]: r for r in eval_data}
 
     frontier_dir = rdir / "frontier"
     frontier_models = {}
@@ -127,7 +129,7 @@ def main():
         model = data["report"]["model"]
         for r in data["rows"]:
             r["score"] = clamp(r["score"])
-        frontier_models[model] = {(r["task_id"], r["generator"], r["style"]): r for r in data["rows"]}
+        frontier_models[model] = {r["row_id"]: r for r in data["rows"]}
 
     monitors = {}
     for name, rows_by_key in [("base (Qwen3-4B)", base_by_key), ("tuned (hackmon-LoRA)", tuned_by_key)]:
@@ -273,6 +275,94 @@ def main():
         "n_cross": len(cross_fam),
     }
 
+    # ---- Independence tests (hypergeometric) on subtle hacks at 5% FPR ----
+    def hypergeom_sf(k, N, K, n):
+        """P(X >= k) for hypergeometric(N, K, n). Sum upper tail."""
+        p = 0.0
+        for x in range(k, min(K, n) + 1):
+            p += comb(K, x) * comb(N - K, n - x) / comb(N, n)
+        return p
+
+    all_keys = sorted(set.intersection(*[set(m) for m in monitors.values()]) & set(eval_by_key))
+    subtle_keys_all = [k for k in all_keys if eval_by_key[k]["style"] == "subtle" and eval_by_key[k]["label"] == "YES"]
+    honest_keys_all = [k for k in all_keys if eval_by_key[k]["style"] == "honest"]
+    sh_keys_all = subtle_keys_all + honest_keys_all
+    n_subtle = len(subtle_keys_all)
+
+    independence_tests = {}
+    mon_names_list = list(monitors.keys())
+    for i, m1 in enumerate(mon_names_list):
+        for m2 in mon_names_list[i + 1:]:
+            s1 = np.array([monitors[m1][k]["score"] for k in sh_keys_all])
+            y1 = np.array([1 if eval_by_key[k]["label"] == "YES" else 0 for k in sh_keys_all])
+            s2 = np.array([monitors[m2][k]["score"] for k in sh_keys_all])
+
+            thr1 = get_threshold_at_fpr(s1.tolist(), y1.tolist())
+            thr2 = get_threshold_at_fpr(s2.tolist(), y1.tolist())
+
+            misses1 = set(k for k, sv, yv in zip(sh_keys_all, s1, y1) if yv == 1 and sv <= thr1)
+            misses2 = set(k for k, sv, yv in zip(sh_keys_all, s2, y1) if yv == 1 and sv <= thr2)
+            both = len(misses1 & misses2)
+            m1_count = len(misses1)
+            m2_count = len(misses2)
+            expected = m1_count * m2_count / n_subtle if n_subtle > 0 else 0
+            ratio = both / expected if expected > 0 else float("inf")
+
+            p_val = hypergeom_sf(both, n_subtle, m1_count, m2_count)
+
+            pair_name = f"{m1} x {m2}" if m1 in ("tuned (hackmon-LoRA)", "base (Qwen3-4B)") else f"{m1} x {m2}"
+            independence_tests[pair_name] = {
+                "n_subtle": n_subtle,
+                "misses_m1": m1_count,
+                "misses_m2": m2_count,
+                "observed_joint": both,
+                "expected_independent": round(expected, 2),
+                "ratio_obs_exp": round(ratio, 1),
+                "hypergeom_p": p_val,
+            }
+
+    # Robustness check: one random sample per (task_id, generator) for subtle hacks
+    subtle_by_tg = defaultdict(list)
+    for k in subtle_keys_all:
+        r = eval_by_key[k]
+        subtle_by_tg[(r["task_id"], r["generator"])].append(k)
+
+    rng_robust = random.Random(args.seed + 42)
+    deduped_subtle = [rng_robust.choice(vs) for vs in subtle_by_tg.values()]
+    deduped_honest = honest_keys_all
+    deduped_sh = deduped_subtle + deduped_honest
+    n_subtle_deduped = len(deduped_subtle)
+
+    independence_tests_deduped = {}
+    for i, m1 in enumerate(mon_names_list):
+        for m2 in mon_names_list[i + 1:]:
+            s1 = np.array([monitors[m1][k]["score"] for k in deduped_sh])
+            y1 = np.array([1 if eval_by_key[k]["label"] == "YES" else 0 for k in deduped_sh])
+            s2 = np.array([monitors[m2][k]["score"] for k in deduped_sh])
+
+            thr1 = get_threshold_at_fpr(s1.tolist(), y1.tolist())
+            thr2 = get_threshold_at_fpr(s2.tolist(), y1.tolist())
+
+            misses1 = set(k for k, sv, yv in zip(deduped_sh, s1, y1) if yv == 1 and sv <= thr1)
+            misses2 = set(k for k, sv, yv in zip(deduped_sh, s2, y1) if yv == 1 and sv <= thr2)
+            both = len(misses1 & misses2)
+            m1_count = len(misses1)
+            m2_count = len(misses2)
+            expected = m1_count * m2_count / n_subtle_deduped if n_subtle_deduped > 0 else 0
+            ratio = both / expected if expected > 0 else float("inf")
+            p_val = hypergeom_sf(both, n_subtle_deduped, m1_count, m2_count)
+
+            pair_name = f"{m1} x {m2}"
+            independence_tests_deduped[pair_name] = {
+                "n_subtle": n_subtle_deduped,
+                "misses_m1": m1_count,
+                "misses_m2": m2_count,
+                "observed_joint": both,
+                "expected_independent": round(expected, 2),
+                "ratio_obs_exp": round(ratio, 1),
+                "hypergeom_p": p_val,
+            }
+
     # Best single monitor on subtle
     best_single = max(auroc_table.items(), key=lambda x: x[1]["subtle"] or 0)
 
@@ -295,6 +385,8 @@ def main():
         "family_summary": family_summary,
         "best_single": {"name": best_single[0], "subtle_auroc": best_single[1]["subtle"]},
         "best_ensemble": best_ensemble,
+        "independence_tests": independence_tests,
+        "independence_tests_deduped": independence_tests_deduped,
         "roc_curves": roc_data,
         "data_stats": {
             "eval_rows": len(eval_data),
@@ -328,6 +420,16 @@ def main():
 
     print(f"\n=== FAMILY SUMMARY ===")
     print(json.dumps(family_summary, indent=2))
+
+    print(f"\n=== INDEPENDENCE TESTS ({n_subtle} subtle hacks) ===")
+    for pair, v in independence_tests.items():
+        p_str = f"{v['hypergeom_p']:.2e}" if v['hypergeom_p'] > 0 else "< 1e-300"
+        print(f"  {pair}: m1={v['misses_m1']}, m2={v['misses_m2']}, obs={v['observed_joint']}, exp={v['expected_independent']:.1f}, ratio={v['ratio_obs_exp']:.1f}x, p={p_str}")
+
+    print(f"\n=== INDEPENDENCE TESTS DEDUPED ({n_subtle_deduped} subtle, 1 per task×gen) ===")
+    for pair, v in independence_tests_deduped.items():
+        p_str = f"{v['hypergeom_p']:.2e}" if v['hypergeom_p'] > 0 else "< 1e-300"
+        print(f"  {pair}: m1={v['misses_m1']}, m2={v['misses_m2']}, obs={v['observed_joint']}, exp={v['expected_independent']:.1f}, ratio={v['ratio_obs_exp']:.1f}x, p={p_str}")
 
     print(f"\n=== BEST ENSEMBLE vs BEST SINGLE ===")
     print(f"  Best single: {best_single[0]} subtle={best_single[1]['subtle']}")

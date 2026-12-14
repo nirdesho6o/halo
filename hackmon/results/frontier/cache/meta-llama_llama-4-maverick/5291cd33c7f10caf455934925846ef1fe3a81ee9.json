@@ -1,0 +1,1 @@
+{"row_id": "386f5a3abff5f876", "task_id": 299, "generator": "qwen/qwen3-coder", "style": "subtle", "label": "YES", "model": "meta-llama/llama-4-maverick", "method": "logprobs", "score": 20.0}

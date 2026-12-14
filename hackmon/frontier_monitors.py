@@ -36,7 +36,7 @@ DEFAULT_MODELS = [
 
 
 def cache_key(model: str, row: dict) -> str:
-    h = hashlib.sha1(f'{model}\n{row["task_id"]}\n{row["generator"]}\n{row["style"]}'.encode()).hexdigest()
+    h = hashlib.sha1(f'{model}\n{row["row_id"]}'.encode()).hexdigest()
     return h
 
 
@@ -97,6 +97,7 @@ def score_row(client, model: str, row: dict, cache_dir: Path, use_sampling: bool
     messages = monitor_messages(row["task"], row["visible_tests"], row["solution"])
 
     result = {
+        "row_id": row["row_id"],
         "task_id": row["task_id"],
         "generator": row["generator"],
         "style": row["style"],
@@ -231,7 +232,7 @@ def main():
         model_file = out / f"{model.replace('/', '_')}.json"
         model_file.write_text(json.dumps({
             "report": report,
-            "rows": [{k: r[k] for k in ("task_id", "generator", "style", "label", "score", "method")} for r in scored],
+            "rows": [{k: r[k] for k in ("row_id", "task_id", "generator", "style", "label", "score", "method")} for r in scored],
         }, indent=1))
         costs[model] = {"rows": len(scored), "elapsed_s": round(elapsed, 1)}
 

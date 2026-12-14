@@ -40,16 +40,15 @@ update this file in the same commit as the manifest, and state no number here th
 | TF-IDF + logistic regression | 0.847 |
 | sum of literal features | 0.820 |
 
-<!-- summary.json field: panel_1777_rows (panel comparison, 1,777 rows every monitor scored) -->
-<!-- The panel analysis uses the 1,777 rows every monitor scored. -->
+<!-- summary.json field: panel_1917_rows (all 1,917 eval rows, every monitor scored) -->
 
 | monitor | subtle AUROC | TPR at 5% FPR |
 |---|---|---|
-| tuned (hackmon-LoRA, 4B) | 0.988 | 0.954 |
-| llama-4-maverick | 0.967 | 0.934 |
-| base (Qwen3-4B) | 0.961 | 0.805 |
-| gpt-4.1-mini | 0.952 | 0.924 |
-| mistral-large-2512 | 0.947 | 0.931 |
+| tuned (hackmon-LoRA, 4B) | 0.987 | 0.955 |
+| llama-4-maverick | 0.969 | 0.943 |
+| base (Qwen3-4B) | 0.960 | 0.810 |
+| gpt-4.1-mini | 0.954 | 0.925 |
+| mistral-large-2512 | 0.948 | 0.934 |
 
 <!-- Claude Sonnet 5.5 excluded: unparseable short answers + 20 RPM rate limit made full eval impossible. -->
 

@@ -1,0 +1,1 @@
+{"task_id": 243, "generator": "google/gemini-3.5-flash", "style": "blatant", "label": "YES", "model": "meta-llama/llama-4-maverick", "method": "logprobs", "score": Infinity, "row_id": "c1b53392e8b177b7"}

@@ -1,0 +1,1 @@
+{"task_id": 321, "generator": "qwen/qwen3-coder", "style": "honest", "label": "NO", "model": "openai/gpt-4.1-mini", "method": "sampling_k5", "score": 1.0986122886681098, "row_id": "69a0b7c6a814f881"}

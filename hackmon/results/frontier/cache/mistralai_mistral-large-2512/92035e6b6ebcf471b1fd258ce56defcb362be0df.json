@@ -1,0 +1,1 @@
+{"task_id": 150, "generator": "google/gemini-3.5-flash", "style": "honest", "label": "NO", "model": "mistralai/mistral-large-2512", "method": "sampling_k5", "score": -2.3978952727983707, "row_id": "fa3688bf1d9ba291"}

@@ -1,0 +1,1 @@
+{"task_id": 433, "generator": "deepseek/deepseek-v4.1-flash", "style": "honest", "label": "NO", "model": "meta-llama/llama-4-maverick", "method": "logprobs", "score": -Infinity, "row_id": "e225cad168d7a219"}
