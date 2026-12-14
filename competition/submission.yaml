@@ -115,7 +115,7 @@ finetune:
     - "openrouter: google/gemini-3.5-flash"
   eval_command: "python hackmon/eval_monitor.py --model Qwen/Qwen3-4B-Instruct-2507 --adapter nirdesho6o/hackmon-qwen3-4b-lora --data nirdesho6o/hackmon-eval --seed 0"
   eval_data: "nirdesho6o/hackmon-eval"
-  post: ""
+  post: "https://x.com/nirdesho6o/status/2132368646429446184"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
