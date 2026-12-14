@@ -81,10 +81,14 @@ All CIs exclude zero:
 
 ![Miss overlap matrix](miss_overlap.png)
 
+Each cell: observed joint misses, (expected under independence), ratio. 302 subtle hacks; all pairs p < 1e-7 (hypergeometric test). Monitors miss the same hacks 3.6–12.3× more often than independent classifiers would.
+
 <!-- SKELETON — Nirdesh writes the prose. Key points for the figure discussion: -->
-<!-- - Tuned misses only 14 subtle hacks at 5% FPR; larger models miss 21-23 -->
-<!-- - Tuned shares all 14 of its misses with the base (same weights, r=0.86); cannot infer same-family vs cross-family effect from 1 pair -->
-<!-- - Cross-model miss overlap is low (Jaccard 0.24-0.52): monitors make different mistakes -->
+<!-- - Every pair's joint misses exceed independence by 3.6-12.3x (all p < 1e-7, hypergeometric) -->
+<!-- - Tuned misses only 14 subtle hacks at 5% FPR; larger models miss 20-23 -->
+<!-- - Tuned x base ratio 5.1x (shares weights, so expected); tuned x mistral 12.3x (highest cross-family pair involving tuned) -->
+<!-- - Even cross-family pairs (llama x mistral 7.9x, gpt x mistral 7.5x) are far from independent -->
+<!-- - This means: a second monitor from a different family DOES catch extra hacks, but far fewer than independence predicts -->
 <!-- - Best 2-monitor OR ensemble does not beat the best single (tuned) -->
 
 ## How to reproduce
